@@ -1,5 +1,5 @@
 --- /tmp/orig/apps/sim/app/workspace/page.tsx	2026-12-06 17:04:32.502850800 +0800
-+++ apps/sim/app/workspace/page.tsx	2026-12-06 16:56:20.589269800 +0800
++++ apps/sim/app/workspace/page.tsx	2026-12-06 17:31:48.250611700 +0800
 @@ -43,7 +43,7 @@
                  logger.info(
                    `Redirecting workflow ${redirectWorkflowId} to workspace ${workspaceId}`
@@ -18,12 +18,37 @@
                  return
                }
              }
-@@ -100,35 +100,30 @@
+@@ -99,36 +99,54 @@
+         const firstWorkspace = workspaces[0]
          logger.info(`Redirecting to first workspace: ${firstWorkspace.id}`)
  
-         // Redirect to the first workspace
+-        // Redirect to the first workspace
 -        router.replace(`/workspace/${firstWorkspace.id}/w`)
-+        window.location.replace(`/workspace/${firstWorkspace.id}/w`)
++        // Land on a workflow, not on the bare `/w` shell: `/w` with no id keeps
++        // its own loading state up, so opening the app from the desktop icon
++        // would sit on a spinner until the user picked something in the sidebar.
++        let targetWorkflowId = ''
++        try {
++          const workflowResponse = await fetch(`/api/workflows?workspaceId=${firstWorkspace.id}`)
++          if (workflowResponse.ok) {
++            const workflowJson = await workflowResponse.json()
++            const listed = Array.isArray(workflowJson.data)
++              ? workflowJson.data
++              : workflowJson.workflows || []
++            const mostRecent = listed.slice().sort((a: any, b: any) => {
++              return new Date(b.updatedAt || 0).getTime() - new Date(a.updatedAt || 0).getTime()
++            })[0]
++            if (mostRecent?.id) targetWorkflowId = mostRecent.id
++          }
++        } catch (error) {
++          logger.error('Error fetching workflows for the first workspace:', error)
++        }
++
++        window.location.replace(
++          targetWorkflowId
++            ? `/workspace/${firstWorkspace.id}/w/${targetWorkflowId}`
++            : `/workspace/${firstWorkspace.id}/w`
++        )
        } catch (error) {
          logger.error('Error fetching workspaces for redirect:', error)
          // Don't redirect if there's an error - let the user stay on the page
