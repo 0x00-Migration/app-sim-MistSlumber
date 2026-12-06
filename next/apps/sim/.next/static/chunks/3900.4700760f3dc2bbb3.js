@@ -1,0 +1,1 @@
+"use strict";(self.webpackChunk_N_E=self.webpackChunk_N_E||[]).push([[3900],{3900:(e,t,n)=>{n.d(t,{buildAPIUrl:()=>l,buildAuthHeaders:()=>u}),n(91042);var r=n(14196),s=n(67778);async function u(){return{"Content-Type":s.Bo.CONTENT_TYPE.JSON}}function l(e,t){let n=new URL(e,(0,r.getBaseUrl)());if(t)for(let[e,r]of Object.entries(t))null!=r&&n.searchParams.set(e,r);return n}}}]);

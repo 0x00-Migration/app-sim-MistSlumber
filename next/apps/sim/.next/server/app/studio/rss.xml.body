@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<rss version="2.0">
+  <channel>
+    <title>Sim Studio</title>
+    <link>https://sim.ai</link>
+    <description>Announcements, insights, and guides for AI agent workflows.</description>
+    
+    <item>
+      <title><![CDATA[$7M Series A]]></title>
+      <link>https://sim.ai/studio/series-a</link>
+      <guid>https://sim.ai/studio/series-a</guid>
+      <pubDate>Wed, 12 Nov 2025 00:00:00 GMT</pubDate>
+      <description><![CDATA[We’re excited to share that Sim has raised a $7M Series A led by Standard Capital to accelerate our vision for agentic workflows.]]></description>
+      <author><![CDATA[Waleed Latif (https://x.com/typingwala)]]></author>
+<author><![CDATA[Emir Karabeg (https://x.com/karabegemir)]]></author>
+    </item>
+    <item>
+      <title><![CDATA[Realtime Collaboration on Sim]]></title>
+      <link>https://sim.ai/studio/multiplayer</link>
+      <guid>https://sim.ai/studio/multiplayer</guid>
+      <pubDate>Tue, 11 Nov 2025 00:00:00 GMT</pubDate>
+      <description><![CDATA[A high-level explanation into Sim realtime collaborative workflow builder - from operation queues to conflict resolution.]]></description>
+      <author><![CDATA[Vikhyath Mondreti (https://github.com/icecrasher321)]]></author>
+    </item>
+    <item>
+      <title><![CDATA[Inside the Sim Executor - DAG Based Execution with Native Parallelism]]></title>
+      <link>https://sim.ai/studio/executor</link>
+      <guid>https://sim.ai/studio/executor</guid>
+      <pubDate>Mon, 10 Nov 2025 00:00:00 GMT</pubDate>
+      <description><![CDATA[How we built a DAG-based execution engine with native parallel processing, intelligent edge routing, and stateful pause/resume capabilities]]></description>
+      <author><![CDATA[Siddharth (https://x.com/sidganesan)]]></author>
+    </item>
+    <item>
+      <title><![CDATA[OpenAI AgentKit vs n8n vs Sim: AI Agent Workflow Builder Comparison]]></title>
+      <link>https://sim.ai/studio/openai-vs-n8n-vs-sim</link>
+      <guid>https://sim.ai/studio/openai-vs-n8n-vs-sim</guid>
+      <pubDate>Mon, 06 Oct 2025 00:00:00 GMT</pubDate>
+      <description><![CDATA[OpenAI just released AgentKit for building AI agents. How does it compare to workflow automation platforms like n8n and purpose-built AI agent builders like Sim?]]></description>
+      <author><![CDATA[Emir Karabeg (https://x.com/karabegemir)]]></author>
+    </item>
+  </channel>
+</rss>

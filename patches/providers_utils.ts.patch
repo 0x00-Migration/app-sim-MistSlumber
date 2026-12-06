@@ -1,0 +1,20 @@
+--- /tmp/orig/apps/sim/providers/utils.ts	2025-12-02 05:52:12.000000000 +0800
++++ /d/sim0515/apps/sim/providers/utils.ts	2026-12-06 14:26:25.032411800 +0800
+@@ -630,11 +630,14 @@
+   // If user provided a key, use it as a fallback
+   const hasUserKey = !!userProvidedKey
+ 
+-  // Ollama models don't require API keys - they run locally
++  // Models that run locally (Ollama) or are served by a bundled local OpenAI-compatible
++  // service (vLLM) never require a user key. The vLLM provider itself already falls back
++  // to env.VLLM_API_KEY || 'empty', so hand it the same placeholder here.
+   const isOllamaModel =
+     provider === 'ollama' || useProvidersStore.getState().providers.ollama.models.includes(model)
+-  if (isOllamaModel) {
+-    return 'empty' // Ollama uses 'empty' as a placeholder API key
++  const isLocalVllmModel = provider === 'vllm'
++  if (isOllamaModel || isLocalVllmModel) {
++    return 'empty' // placeholder key for local/self-hosted model servers
+   }
+ 
+   // Use server key rotation for all OpenAI models, Anthropic's Claude models, and Google's Gemini models on the hosted platform

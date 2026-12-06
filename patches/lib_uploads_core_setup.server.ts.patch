@@ -1,0 +1,13 @@
+--- /tmp/orig/apps/sim/lib/uploads/core/setup.server.ts	2025-12-02 05:52:12.000000000 +0800
++++ /d/sim0515/apps/sim/lib/uploads/core/setup.server.ts	2026-12-06 11:14:34.093263400 +0800
+@@ -7,7 +7,9 @@
+ 
+ const logger = createLogger('UploadsSetup')
+ 
+-const PROJECT_ROOT = path.resolve(process.cwd())
++// Dopame patch: Next's standalone server chdir()s into its own read-only
++// package directory. Keep uploads in the app data directory instead.
++const PROJECT_ROOT = path.resolve(process.env.SIM_DATA_DIR || process.cwd())
+ export const UPLOAD_DIR_SERVER = join(PROJECT_ROOT, 'uploads')
+ 
+ /**

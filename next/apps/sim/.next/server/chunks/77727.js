@@ -1,0 +1,1 @@
+"use strict";exports.id=77727,exports.ids=[77727],exports.modules={977727:(a,b,c)=>{c.d(b,{ATTR_DEPLOYMENT_ENVIRONMENT:()=>e,ATTR_SERVICE_NAME:()=>d.UX,ATTR_SERVICE_VERSION:()=>d.HZ});var d=c(927660);let e="deployment.environment"}};

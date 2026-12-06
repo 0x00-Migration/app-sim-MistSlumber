@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+<url>
+  <loc>https://sim.ai/studio/series-a</loc>
+  <image:image>
+    <image:loc>https://sim.ai/studio/series-a/cover.png</image:loc>
+    <image:title><![CDATA[$7M Series A]]></image:title>
+    <image:caption><![CDATA[We’re excited to share that Sim has raised a $7M Series A led by Standard Capital to accelerate our vision for agentic workflows.]]></image:caption>
+  </image:image>
+</url>
+<url>
+  <loc>https://sim.ai/studio/multiplayer</loc>
+  <image:image>
+    <image:loc>https://sim.ai/studio/multiplayer/cover.png</image:loc>
+    <image:title><![CDATA[Realtime Collaboration on Sim]]></image:title>
+    <image:caption><![CDATA[A high-level explanation into Sim realtime collaborative workflow builder - from operation queues to conflict resolution.]]></image:caption>
+  </image:image>
+</url>
+<url>
+  <loc>https://sim.ai/studio/executor</loc>
+  <image:image>
+    <image:loc>https://sim.ai/studio/executor/cover.png</image:loc>
+    <image:title><![CDATA[Inside the Sim Executor - DAG Based Execution with Native Parallelism]]></image:title>
+    <image:caption><![CDATA[How we built a DAG-based execution engine with native parallel processing, intelligent edge routing, and stateful pause/resume capabilities]]></image:caption>
+  </image:image>
+</url>
+<url>
+  <loc>https://sim.ai/studio/openai-vs-n8n-vs-sim</loc>
+  <image:image>
+    <image:loc>https://sim.ai/studio/openai-vs-n8n-vs-sim/workflow.png</image:loc>
+    <image:title><![CDATA[OpenAI AgentKit vs n8n vs Sim: AI Agent Workflow Builder Comparison]]></image:title>
+    <image:caption><![CDATA[OpenAI just released AgentKit for building AI agents. How does it compare to workflow automation platforms like n8n and purpose-built AI agent builders like Sim?]]></image:caption>
+  </image:image>
+</url>
+</urlset>

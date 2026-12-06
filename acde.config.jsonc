@@ -1,27 +1,105 @@
 {
   "$schema": "./acde.config.schema.json",
-  // A window app: a plain web page (index.html), with an optional backend in server.ts. System features come from
-  // acde:* modules (import { fs } from 'acde:fs'), granted by capabilities. For editor types write
-  // /// <reference types="@acde/api/app" /> (the app modules; shell modules are only for desktops and their own apps).
   "type": "app",
-  "id": "my-app",
-  "label": "My App",
-  // icon: a freedesktop icon name (application-x-executable, accessories-calculator …) or an .svg / .png in the project (like "icon.svg"),
-  // copied into the package at build time.
-  "icon": "application-x-executable",
-  "entry": "index.html",
-  // capabilities: the system features the app uses. "fs": true gives the app's private folder and the folders the user
-  // picks for it; name public places in fs.roots, and declaring one is what gives the app access to it:
-  // "fs": { "roots": ["documents"] }
-  // (desktop, documents, downloads, music, pictures, videos).
-  "capabilities": {},
-  // optional: capabilities the app can run without; they are not imported statically but taken with
-  // await import('acde:<name>'), which rejects where the platform lacks them.
-  "optional": [],
-  // services: desktop services the app uses (import 'acde:<name>'); not the name of a system module.
-  "services": [],
-  // requests: the private requests the app accepts (another app calls open('my-app', { kind: '<name>' }));
-  // schemes: the URL schemes whose links it opens (lower case, without the colon).
-  "requests": [],
-  "schemes": []
+  "id": "sim",
+  "label": "Sim",
+  "description": "智能体工作流画布：连起触发器、智能体、函数，运行并看到每一步的输出。",
+  "icon": "icon.svg",
+  "entry": "/",
+  "size": [1360, 900],
+  "multiple": true,
+  "capabilities": {
+    "open": ["sim"]
+  },
+  "backend": {
+    "entry": "server.ts",
+    "port": 3100,
+    "files": ["next", "runtime"]
+  },
+  "actions": [
+    {
+      "name": "create_workflow",
+      "description": "在 Sim 里新建一个智能体工作流，可选地直接放好「触发器 → 智能体 → 函数」三个已经连起来的块。返回工作流 id 和画布地址。",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "工作流名字，例如「每周报告」。不给时用「New Workflow」。"
+          },
+          "withStarterBlocks": {
+            "type": "boolean",
+            "description": "true 时同时放上触发器、智能体、函数三个块并连好线。"
+          }
+        }
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "workflowId": { "type": "string" },
+          "url": { "type": "string" },
+          "blocks": {
+            "type": "array",
+            "items": { "type": "string" },
+            "description": "放好的块的 id，顺序为 触发器、智能体、函数"
+          }
+        }
+      },
+      "annotations": { "destructive": false, "toolRisk": "readOnly" }
+    },
+    {
+      "name": "run_workflow",
+      "description": "运行一个已保存的 Sim 工作流，返回每个块的输出，让调用方看到每一步的结果。",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "workflowId": { "type": "string", "description": "要运行的工作流 id。" }
+        },
+        "required": ["workflowId"]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "success": { "type": "boolean" },
+          "duration": { "type": "number" },
+          "steps": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "blockId": { "type": "string" },
+                "blockName": { "type": "string" },
+                "success": { "type": "boolean" },
+                "output": {}
+              }
+            }
+          }
+        }
+      },
+      "annotations": { "destructive": false, "longRunning": true }
+    },
+    {
+      "name": "list_workflows",
+      "description": "列出当前 Sim 账号下的工作流：名称、id、所属工作区和最后修改时间。",
+      "inputSchema": { "type": "object", "properties": {} },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "workflows": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": { "type": "string" },
+                "name": { "type": "string" },
+                "workspaceId": { "type": "string" },
+                "updatedAt": { "type": "string" }
+              }
+            }
+          }
+        }
+      },
+      "annotations": { "destructive": false, "toolRisk": "readOnly" }
+    }
+  ]
 }

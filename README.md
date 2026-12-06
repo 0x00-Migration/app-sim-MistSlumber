@@ -1,0 +1,142 @@
+# Sim for Dopame OS
+
+把千星开源项目 **Sim**（智能体工作流画布）完整打包成 Dopame OS 应用：画布、执行引擎、数据库、协同服务、模型服务全部随包带上，在一台干净的 Dopame OS 上装好即可离线使用。
+
+---
+
+## 一、原项目版本与许可证
+
+| 项目 | 内容 |
+| --- | --- |
+| 上游仓库 | [simstudioai/sim](https://github.com/simstudioai/sim) |
+| 版本 | **v0.5.15**（GitHub Release 源码包 `sim-0.5.15.tar.gz`） |
+| 许可证 | **Apache-2.0** |
+| 上游规模 | ★ 30,249（认领时） |
+| 技术栈 | Next.js 15.4.1（App Router，standalone 输出）、Bun workspace 单仓、postgres.js + drizzle、Socket.IO、Better Auth |
+
+本仓库保留了上游的 `LICENSE` 与 `NOTICE`，二者原样未改。本项目对上游源码的每一处修改都在下面第二节逐条列出，并在 `patches/` 中给出了可读的补丁说明。
+
+## 二、改了什么，以及为什么
+
+上游是「云端 SaaS」形态：它假定外部有 PostgreSQL、Redis、可访问的模型 API、可访问的公网域名。Dopame OS 上这些都不存在——应用必须把一个网页工程（外加可选后端）连同它的依赖一起打包，在本地独立跑起来。因此改动集中在**去掉外部依赖**与**接入桌面能力**两件事上。
+
+### 1. 随包服务编排（本项目新增，不属于上游）
+
+| 文件 | 作用 |
+| --- | --- |
+| `server.ts` | 应用后端入口（`export default { fetch }` 形态）。按顺序拉起随包服务，然后把每个请求反向代理给本地的 Next 服务器。 |
+| `runtime/pglite/server.mjs` | 用 PGlite（PostgreSQL 的 WASM 构建，含 `pgvector`）在本地暴露标准 PostgreSQL 线协议，启动时执行上游的 116 个 drizzle 迁移。 |
+| `runtime/pglite/socket.mjs` | 自写的 PG 协议前端（见下文「已知问题」第 1 条）。 |
+| `runtime/mock-llm/server.mjs` | OpenAI 兼容的本地模型服务（`/v1/models`、`/v1/chat/completions`，含流式），离线时给智能体块提供输出。 |
+| `runtime/realtime/index.mjs` | 上游的 Socket.IO 协同服务，改成随包运行、端口可注入。 |
+| `scripts/package-next.mjs` | 把上游 `next build` 的 standalone 产物（`.next/standalone` + `.next/static` + `public`）整理成本仓库的 `next/` 目录。 |
+
+`server.ts` 的编排顺序：同步/校验前端产物 → 选空闲端口 → PGlite（迁移）→ 本地模型服务 → 协同服务 → Next → 等各端口就绪后才对外提供页面。未就绪时的请求会被挂起等待（而不是重定向或刷新），因为 dopame 运行时在页面发生文档级跳转时会重启后端。
+
+### 2. 上游源码改动（`/d/sim0515` = v0.5.15 源码，补丁说明见 `patches/`）
+
+| 文件 | 改动 | 原因 |
+| --- | --- | --- |
+| `apps/sim/next.config.ts` | 打开 `images.unoptimized`；移除 `turbopack.root` 与 `turbopack.resolveExtensions`；把 webpack 的 `resolve.fallback` 置为 `false` | 本地没有图片优化服务；standalone 产物不再经过 monorepo 的 turbopack 解析路径；避免打包时引入用不到的 Node polyfill |
+| `apps/sim/lib/uploads/core/setup.server.ts` | 上传根目录改用 `SIM_DATA_DIR` | 应用数据必须落在 dopame 分配的运行目录里，不能写进只读的代码目录 |
+| `apps/sim/components/dopame/bridge.tsx`（新增） | 客户端桥接：动态 `import('acde:window')` / `acde:open` / `acde:actions`，注册文件菜单（New Window / Close Window），注册三个 Action | 桌面环境的多窗口与总管调用都依赖这套桥接；用动态 import 保证在普通浏览器里打开时不会崩 |
+| `apps/sim/app/layout.tsx` | 挂载 `<DopameBridge />` | 同上 |
+| `apps/sim/app/api/dopame/workflows/route.ts`（新增） | 供总管使用的建流接口：鉴权 → 建 workflow 行 → 可选地放好「触发器 / 智能体 / 函数」三个块与两条连线 | 让总管一句话就能得到一张可运行的起始画布 |
+| `apps/sim/providers/utils.ts` | `getApiKey()` 把 `vllm` 与 `ollama` 同等看待，返回占位键 `empty` | 随包的本地模型服务不需要密钥；上游只豁免了 Ollama，vLLM 会被判成「缺少 API Key」 |
+| `apps/sim/tools/index.ts` | 内部路由（`/api/...`）的基址改为 `http://127.0.0.1:${PORT}`，不再走 `NEXT_PUBLIC_APP_URL` | 函数块执行、代理类工具都要回调自己的 `/api/*`。走公网域名会穿出应用边界、再绕回桌面网关，请求被卡住并返回 502 |
+
+## 三、随包带的服务 / 现场安装的服务，以及它们怎么通信
+
+**现场安装：没有。** 干净机器上装好应用后不需要再装 PostgreSQL、Redis 或任何模型运行时。全部随包。
+
+| 服务 | 形态 | 监听 | 谁连它 | 协议 |
+| --- | --- | --- | --- | --- |
+| Next 服务器（Sim 本体） | `next/apps/sim/server.js`（standalone） | `127.0.0.1:<3110 起空闲端口>` | `server.ts` 反向代理 | HTTP |
+| PostgreSQL | PGlite（WASM）+ `@electric-sql/pglite-pgvector` | `127.0.0.1:<15800 起空闲端口>` | Next（postgres.js） | PostgreSQL 线协议 |
+| 本地模型服务 | `runtime/mock-llm` | `127.0.0.1:<15900 起空闲端口>` | Next（vLLM provider） | OpenAI 兼容 HTTP（`/v1/chat/completions`，支持流式） |
+| 协同服务 | Socket.IO | `127.0.0.1:3002` | 浏览器页面 | WebSocket / HTTP 长轮询 |
+
+数据落点：全部在 dopame 分配给本应用的运行目录（`ACDE_APP_DATA/sim`）下——`app/`（前端产物副本）、`pg/`（数据库）、`secrets.json`（首次启动生成的会话密钥、加密密钥、内部接口密钥）。
+
+Redis：上游仅在配置了 `REDIS_URL` 时做缓存，未配置时自动回退到进程内存。协同服务本身不读 Redis。本项目不打包 Redis，走内存回退。
+
+模型：默认指向随包的本地服务（模型 id `vllm/sim-mock`）。如果本机有真正的 vLLM 服务，把 `VLLM_BASE_URL` 指过去即可，其余不用改。
+
+## 四、每条核心功能的验证步骤
+
+> 前提：应用已启动（首次启动要执行 116 个迁移、拉起 4 个服务，约 1–2 分钟；期间页面显示「正在启动」提示，就绪后自动进入）。
+
+### ① 注册登录
+
+1. 打开应用，首屏是 `/login`。
+2. 点 **Sign up**，填邮箱（如 `mist@sim.local`）、密码（上游要求至少 8 位且含大写字母与特殊字符，例如 `SimLocalPass1!`）、用户名。
+3. 提交后直接进入工作区。
+4. 验证：刷新页面仍在登录态（会话存在 PGlite 里，重启应用也不会丢）。
+
+### ② 画布上连起触发器、智能体、函数三个块
+
+1. 侧栏 **Workflows → +**，新建一个工作流，进入画布。
+2. 从块面板拖 **Start**（触发器）、**Agent**（智能体）、**Function**（函数）到画布。
+3. 从 Start 右侧的连接点拖到 Agent，再从 Agent 拖到 Function。
+4. 验证：画布上三个块按顺序排列，两条可见连线；Agent 块的 Model 显示 `vllm/sim-mock`。
+5. 快速验证方式（总管）：`acdev action sim create_workflow '{"name":"三块演示","withStarterBlocks":true}'` 会直接产出一张放好三块与两条连线的画布。
+
+### ③ 运行并看到每一步的输出
+
+1. 在画布页点右上 **Run**。
+2. 验证：画布下方日志面板按块逐行出现 Start / Agent / Function，每行有状态、耗时与输出；Agent 块展开能看到模型返回的文本（来自随包的本地模型服务），Function 块展开能看到 `{ ok: true, message: ... }`。
+3. 命令行等价验证：`acdev action sim run_workflow '{"workflowId":"<id>"}'`，返回的 `steps[]` 里每个块都有 `blockName`、`success`、`output`、`durationMs`。
+
+### ④ 两个窗口协同编辑同一画布
+
+1. 在画布页打开 **File → New Window**（或 ⌘/Ctrl+N），得到第二个窗口。
+2. 两个窗口都打开同一个工作流 `/workspace/<workspace>/w/<workflowId>`。
+3. 在窗口 A 里拖动一个块，窗口 B 里同一块跟着移动；在 A 里改块名，B 里同步变化。
+4. 验证：B 窗口的改动同样回写数据库，刷新任一窗口后位置与内容保持一致。
+
+### 附加：总管（Agent）能操作
+
+`acde.config.jsonc` 声明了三个 Action，覆盖上面三条核心功能：
+
+| Action | 覆盖 | 输入 |
+| --- | --- | --- |
+| `create_workflow` | ② | `name`、`withStarterBlocks` |
+| `run_workflow` | ③ | `workflowId` |
+| `list_workflows` | ① 之后的入口 | 无 |
+
+```
+acdev action sim list_workflows '{}'
+acdev action sim create_workflow '{"name":"演示","withStarterBlocks":true}'
+acdev action sim run_workflow   '{"workflowId":"<id>"}'
+```
+
+## 五、用了哪些 AI 工具
+
+- **WorkBuddy（Claude）**：需求梳理、上游代码阅读、`server.ts` 与 `runtime/*` 的编写、PGlite 协议问题的定位与前端重写、README 撰写。
+- **WorkBuddy 内置的 dopame 运行时工具链**（`acdev dev / eval / network / console / shot / action / build`）：全部验证步骤都是在这个工具链里跑出来的，没有靠肉眼估计。
+- 未使用代码补全类插件；上游源码的修改全部是手写并逐条验证的。
+
+## 六、已知问题
+
+1. **PGlite 是单会话，并发下会串话。** PGlite 内部只有一个 PostgreSQL 会话，而 postgres.js 在建连与查询时用匿名预编译语句（`Parse` → `Describe` → 再 `Bind/Execute`，两条消息之间依赖同一条语句）。多个连接交错执行时，A 的语句会被 B 覆盖，报 `bind message supplies N parameters, but prepared statement "" requires 0`（`08P01`）。随包的 `runtime/pglite/socket.mjs` 因此做了两件事：以 `Sync` 为界把一批消息作为原子单元执行；事务开始后独占引擎直到事务结束，其它连接排队。代价是**同一时刻只有一个事务在跑**（单用户桌面场景可接受）。
+2. **首次启动慢。** 要执行 116 个迁移再拉起 Next，约 1–2 分钟。这段时间页面是「正在启动」提示页，就绪后自动进入；请不要在这期间反复刷新（刷新会让页面请求重新排队）。
+3. **`/workspace` 首跳可能停在 Loading。** 直接访问 `/workspace/<workspaceId>` 或具体工作流地址一定正常；不带 id 的 `/workspace` 在冷启动后第一跳偶发停在加载态，刷新或改从侧栏进入即可。
+4. **只带本地模型服务。** 离线环境没有真实大模型，智能体块的输出由随包的模拟服务生成（固定风格的短回复）。需要真实能力时把 `VLLM_BASE_URL` 指向本机 vLLM。
+5. **协同的第二个窗口必须由应用自己开。** 桌面运行时不允许页面 `window.open`，所以 `bridge.tsx` 走 `acde:open` 并依赖清单里的 `multiple: true` 与 `capabilities.open`。
+6. **代码块只跑 JavaScript。** 上游的 Python 执行走独立沙箱，本项目没有随包该沙箱，Python 语言选项会报错。
+7. 打包体积约 280 MB（Next standalone 的 `node_modules` 占大头），启动时会把前端产物硬链接/复制到运行目录，因此首次启动还会多花几秒。
+
+## 七、目录结构
+
+```
+acde.config.jsonc          应用清单（id/label/entry/size/multiple/capabilities/backend/actions）
+icon.svg                   图标
+server.ts                  后端入口：编排随包服务 + 反向代理
+next/                      上游 next build 的 standalone 产物（含 DOPAME.md）
+runtime/pglite/            PGlite 服务 + 自写 PG 协议前端 + 116 个迁移
+runtime/mock-llm/          OpenAI 兼容的本地模型服务
+runtime/realtime/          Socket.IO 协同服务
+scripts/package-next.mjs   把上游构建产物整理到 next/
+patches/                   对上游源码的改动说明
+LICENSE / NOTICE           上游许可证与声明（原样保留）
+```

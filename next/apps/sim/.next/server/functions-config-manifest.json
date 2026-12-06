@@ -1,0 +1,51 @@
+{
+  "version": 1,
+  "functions": {
+    "/api/chat/[identifier]": {},
+    "/api/copilot/training/examples": {},
+    "/api/function/execute": {},
+    "/api/memory/[id]": {},
+    "/api/memory": {},
+    "/api/proxy/tts/unified": {
+      "maxDuration": 60
+    },
+    "/api/resume/[workflowId]/[executionId]/[contextId]": {},
+    "/api/proxy/stt": {
+      "maxDuration": 300
+    },
+    "/api/proxy/video": {
+      "maxDuration": 600
+    },
+    "/api/resume/[workflowId]/[executionId]": {},
+    "/api/tools/search": {
+      "maxDuration": 60
+    },
+    "/api/wand": {
+      "maxDuration": 60
+    },
+    "/api/webhooks/cleanup/idempotency": {
+      "maxDuration": 300
+    },
+    "/api/webhooks/poll/gmail": {
+      "maxDuration": 180
+    },
+    "/api/webhooks/poll/outlook": {
+      "maxDuration": 180
+    },
+    "/api/webhooks/test/[id]": {},
+    "/api/webhooks/trigger/[path]": {
+      "maxDuration": 60
+    },
+    "/api/workflows/[id]/deployments/[version]/activate": {},
+    "/api/workflows/[id]/deploy": {},
+    "/api/workflows/[id]/deployed": {},
+    "/api/workflows/[id]/deployments/[version]": {},
+    "/api/workflows/[id]/deployments/[version]/revert": {},
+    "/api/workflows/[id]/deployments": {},
+    "/api/workflows/[id]/paused": {},
+    "/api/workflows/[id]/paused/[executionId]": {},
+    "/api/workflows/[id]/execute": {},
+    "/resume/[workflowId]/[executionId]/[contextId]": {},
+    "/resume/[workflowId]/[executionId]": {}
+  }
+}

@@ -1,0 +1,1295 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+      <rss version="2.0">
+        <channel>
+          <title>Sim Changelog</title>
+          <link>https://sim.ai/changelog</link>
+          <description>Latest changes, fixes and updates in Sim.</description>
+          <language>en-us</language>
+          
+        <item>
+          <title>v0.9.75</title>
+          <link>https://github.com/simstudioai/sim/releases/tag/v0.9.75</link>
+          <guid isPermaLink="true">https://github.com/simstudioai/sim/releases/tag/v0.9.75</guid>
+          <pubDate>Sat, 05 Dec 2026 17:55:54 GMT</pubDate>
+          <description><![CDATA[## Features
+
+- feat(self-hosting): add an authenticated self-check and a helm test that proves a real install works (#10769)
+
+## Bug Fixes
+
+- fix(self-hosting): let sim-setup update adopt a manually installed compose file, and correct the last doc gaps (#10786)
+- fix(landing): hold homepage failures briefly, refuse framable website policies, and tidy what the website move left (#10789)
+- fix(landing): keep the website's noindex at /, open the cookie policy in a new tab, and rebuild docs on catalog changes (#10788)
+- fix(checks): drop stale non-barrel-reexport baseline entries (#10787)
+
+## Other Changes
+
+- chore(checks): enforce agent-guidance rules with checks (#10778)
+- chore(landing): remove the public website now served by simstudioai/site (#10759)
+- docs(self-hosting): collapse the self-hosting guide, generate the reference tables, and remove duplication (#10779)
+
+## Contributors
+
+- @waleedlatif1
+
+[View changes on GitHub](https://github.com/simstudioai/sim/compare/v0.9.74...v0.9.75)]]></description>
+        </item>
+      
+        <item>
+          <title>v0.9.74</title>
+          <link>https://github.com/simstudioai/sim/releases/tag/v0.9.74</link>
+          <guid isPermaLink="true">https://github.com/simstudioai/sim/releases/tag/v0.9.74</guid>
+          <pubDate>Sat, 05 Dec 2026 01:31:58 GMT</pubDate>
+          <description><![CDATA[## Features
+
+- feat(docs): move the model pages into the docs and redirect /models there (#10757)
+- feat(credential-groups): workflow connect links, connection status and requests (#10743)
+- feat(auth): email users when their two-factor changes; fix consent scope list inset (#10739)
+- feat(library): How to Stream AI Agent Logs to Your SIEM: Splunk, Microsoft Sentinel, and Datadog (#10737)
+- feat(auth): two-factor authentication and organization 2FA requirement (#10723)
+- feat(library): 7 Best Aisera Alternatives for AI IT Service Desks in 2026 (#10735)
+
+## Improvements
+
+- improvement(help): include the page and app version in help requests (#10776)
+- improvement(changelog): unify historical cover illustrations (#10752)
+- improvement(cli): print what apply rewrote, drop the starter's duplicate primer, compact display findings (#10754)
+- improvement(library): drop remaining Sim-first rankings, fix stale Sim facts, answer buyer questions with Sim steps (#10749)
+- improvement(workflow-code): speed up stableStringify with byte-identical output (#10745)
+- improvement(cli): name the new-workflow create loop in the source primer (#10741)
+- improvement(gitlab): reduce large-group overhead and pace outbound requests (#10738)
+- improvement(workflow-code): say why a Function's code prints as stored() and how to make it editable (#10730)
+
+## Bug Fixes
+
+- fix(sandbox): show Shell when a sandbox provider is ready, clearer setup failures, and chart-derived sandbox defaults (#10767)
+- fix(helm): keep bundled Postgres upgradable, stop secret modes masking settings, and route realtime on the app host (#10768)
+- fix(self-hosting): durable uploads, compose overlays, and setup fixes for Docker Compose (#10765)
+- fix(credential-groups): final audit follow-ups for connect links and Access (#10766)
+- fix(agent): tell the model today's date (#10764)
+- fix(search): distinguish admission outages from provider failures (#10758)
+- fix(workspaces): scope a departure's ownership scan to the workspaces it leaves (#10751)
+- fix(ci): watch the e2e build through its check run, not the run's job listing (#10756)
+- fix(auth): two-factor final audit fixes (#10750)
+- fix(auth): two-factor release review fixes (#10748)
+- fix(polling): hold IMAP's cursor at a refused email and tighten polling test fidelity (#10747)
+- fix(workflow-code): give print the same credential hint compile gives for a literal token (#10742)
+- fix(sandbox): give the live suite's missing RuntimeClass a valid DNS name (#10746)
+- fix(workflows-as-code): refuse copilot writes to server-managed fields in source apply (#10744)
+- fix(workflow-code): keep mixed upload lists in the upload member and share the resource resolver with corpus tests (#10734)
+- fix(polling): back off failed polls, disable revoked credentials at once, and email when a trigger is turned off (#10736)
+- fix(polling): keep items refused by execution admission instead of dropping them (#10733)
+- fix(workflow-code): let Mothership apply every tool form the SDK prints (#10732)
+- fix(sandbox): trim a normalized path's trailing slash without a regex (#10726)
+
+## Other Changes
+
+- chore(deps): bump fast-xml-parser and tar for security fixes (#10731)
+- docs(library): update best-ai-automation-tools-2026 (#10729)
+- docs(library): update best-ai-agent-platforms-for-enterprise-teams-2026 (#10728)
+- docs(library): update best-ai-assistants-inbox-management-reply-drafting (#10727)
+
+## Contributors
+
+- @emir-karabeg
+- @myxamediyar
+- @waleedlatif1
+
+[View changes on GitHub](https://github.com/simstudioai/sim/compare/v0.9.73...v0.9.74)]]></description>
+        </item>
+      
+        <item>
+          <title>helm-chart-1.22.3</title>
+          <link>https://github.com/simstudioai/sim/releases/tag/helm-chart-1.22.3</link>
+          <guid isPermaLink="true">https://github.com/simstudioai/sim/releases/tag/helm-chart-1.22.3</guid>
+          <pubDate>Sat, 05 Dec 2026 17:42:28 GMT</pubDate>
+          <description><![CDATA[A Helm chart for Sim - the open-source AI workspace where teams build, deploy, and manage AI agents]]></description>
+        </item>
+      
+        <item>
+          <title>helm-chart-1.21.0</title>
+          <link>https://github.com/simstudioai/sim/releases/tag/helm-chart-1.21.0</link>
+          <guid isPermaLink="true">https://github.com/simstudioai/sim/releases/tag/helm-chart-1.21.0</guid>
+          <pubDate>Sat, 05 Dec 2026 01:18:07 GMT</pubDate>
+          <description><![CDATA[A Helm chart for Sim - the open-source AI workspace where teams build, deploy, and manage AI agents]]></description>
+        </item>
+      
+        <item>
+          <title>v0.9.73</title>
+          <link>https://github.com/simstudioai/sim/releases/tag/v0.9.73</link>
+          <guid isPermaLink="true">https://github.com/simstudioai/sim/releases/tag/v0.9.73</guid>
+          <pubDate>Thu, 03 Dec 2026 19:07:39 GMT</pubDate>
+          <description><![CDATA[## Features
+
+- feat(audit): record read-only integration tool calls in tool.executed (#10725)
+- feat(sandbox): self-hosted Kubernetes sandbox provider (#10683)
+- feat(people): match manager references by employee number, email or login (#10694)
+- feat(search): make list_my_activity generally available (#10695)
+- feat(mcp): register with OAuth client ID metadata documents (#10690)
+- feat(chat): jump to latest button in the chat transcript (#10688)
+- feat(search): count Search use per integration (#10681)
+
+## Improvements
+
+- improvement(sandbox): warm capacity, startup timings, and clearer capacity errors for Kubernetes sandboxes (#10724)
+- improvement(library): drop Sim self-rankings, lead roundups with buyer questions, fix stale facts (#10720)
+
+## Bug Fixes
+
+- fix(desktop): make continue-in-browser and bring-back reliable for every browser (#10721)
+- fix(workflow-code): let Mothership add child workflow, MCP and saved custom tools in source (#10722)
+- fix(sandbox): tighten path, lifetime, seccomp, and RuntimeClass checks (#10716)
+- fix(docs): record the intended code-example changes in the docs compatibility baseline (#10719)
+- fix(ci): run the bounded browser package install as root so its timeout reaches apt (#10718)
+- fix(library): stable index pagination, current self-hosting release pins, v2 deploy examples (#10717)
+- fix(people): drop oversized SCIM usernames instead of shortening them (#10715)
+- fix(desktop): tell look-alike drives apart before restoring a folder grant (#10687)
+- fix(ci): bound and retry the e2e browser system package install (#10693)
+- fix(workflow-code): report a required field written as '' as missing (#10691)
+
+## Other Changes
+
+- docs(connectors): document the website connector (#10692)
+
+## Contributors
+
+- @mzxchandra
+- @waleedlatif1
+
+[View changes on GitHub](https://github.com/simstudioai/sim/compare/v0.9.72...v0.9.73)]]></description>
+        </item>
+      
+        <item>
+          <title>v0.9.72</title>
+          <link>https://github.com/simstudioai/sim/releases/tag/v0.9.72</link>
+          <guid isPermaLink="true">https://github.com/simstudioai/sim/releases/tag/v0.9.72</guid>
+          <pubDate>Thu, 03 Dec 2026 01:09:19 GMT</pubDate>
+          <description><![CDATA[## Features
+
+- feat(ashby): support resume evidence and interviewer scorecard status (#10682)
+- feat(audit): record integration tool calls made through the v2 API and Sim MCP (#10680)
+- feat(chat): quote and reply to parts of a chat message (#10669)
+- feat(data-drains): add Splunk HTTP Event Collector destination (#10674)
+- feat(oracle-p6): add Oracle Primavera P6 EPPM integration (#10652)
+- feat(library): Best AI Agents for Email-to-CRM Data Entry: 6 Platforms Compared (#10657)
+- feat(self-hosting): run sim and the mothership in aws govcloud (#10659)
+- feat(models): first-class open models — MiniMax and Qwen providers, priced reseller catalogs, grouped model picker (#10629)
+- feat(platform): record why Sim turned a schedule off, add 15-minute data drains, and fix self-host release hygiene (#10619)
+- feat(library): how to read invoices from email into a spreadsheet with AI (#10624)
+- feat(models): make Auto the default model on hosted Sim and refresh its pool (#10621)
+- feat(library): how to give an LLM safe access to internal tools and APIs (#10623)
+- feat(library): how to add human approval before an AI sends a customer email (#10622)
+- feat(library): how to turn a multi-step LLM workflow into an API endpoint (#10620)
+- feat(workflows-as-code): turn workflows as code on for everyone (#10564)
+- feat(people): keep directory sync running past per-account problems (#10613)
+- feat(search-experts): credit sent mail and organized meetings, count shared files little, point to the evidence (#10578)
+- feat(search): list a person's GitLab activity in list_my_activity (#10570)
+- feat(gitlab): filter GitLab search by person through their verified email (#10547)
+- feat(search): list GitHub, Linear and Drive activity, read more Slack per call, name DM counterparts (#10568)
+- feat(search-experts): find who knows a topic from contributors across connected sources (#10565)
+- feat(connectors): crawl a website by its links when it has no sitemap, keeping robots.txt Crawl-delay (#10553)
+- feat(people): start dates, time zones, Slack IDs and per-field filters for search_people (#10538)
+- feat(organization-search): list_my_activity in the Organization Search block (#10559)
+- feat(search): list_my_activity across connected sources for Search MCP and the Assistant (#10535)
+- feat(organization-search): list my chat history in the Organization Search block (#10548)
+- feat(search): list your own chat history on Search MCP and in the Assistant (#10537)
+- feat(connectors): add a website connector that syncs pages from a site's sitemaps (#10536)
+- feat(gitlab): search commits and read merge requests with their discussion and diff (#10533)
+- feat(organization-search): run organization search tools in workflows as the run's person (#10534)
+- feat(insights): adoption tab with active members by surface, member table, breakdowns and CSV export (#10540)
+- feat(insights): record daily member activity per surface for organization adoption (#10532)
+- feat(models): email workflow owners when a workflow runs a deprecated model (#10531)
+- feat(cli): webhook trigger selection, repeatable --run, and multi-block source find (#10524)
+
+## Improvements
+
+- improvement(desktop): read browser safe storage keys in-process so keychain access is granted to sim (#10684)
+- improvement(desktop): final cleanup across the desktop fixes (#10679)
+- improvement(mcp): say plainly that coding agents can build, edit, deploy, and run workflows over Sim MCP (#10618)
+- refactor(insights): start the member activity recorder at process start, not on import (#10596)
+- refactor(organization-search): one catalog and registry for every organization tool (#10575)
+- improvement(search): smaller chat history pages with a first-page total (#10567)
+
+## Bug Fixes
+
+- fix(mcp): require admin access to publish workflow tools (#10686)
+- fix(markdown): update the math renderer security patch (#10677)
+- fix(desktop): recover from bad settings files and stuck or looping updates (#10666)
+- fix(desktop): keep popups off app links and plain http (#10671)
+- fix(auth): revoke OAuth grants with password-change sessions (#10675)
+- fix(auth): remove unused OTP fallback and mail recipient logs (#10612)
+- fix(auth): omit verification codes from fallback logs (#10611)
+- fix(auth): revoke OAuth grants with password-change sessions (#10675)
+- fix(desktop): leave page shortcuts to the web app, no default quick chat chord on new installs, layout-aware computer-use keys (#10662)
+- fix(desktop): reconfirm folder grants on a different device, separate permission errors, decode text consistently (#10673)
+- fix(desktop): only re-grant media to the visible tab, track every agent action, name unknown import errors (#10672)
+- fix(desktop): ask before quitting over running work, respect os login item (#10660)
+- fix(desktop): keep mcp oauth popup in-app, open http and app links, carry sign-in intent (#10663)
+- fix(desktop): keep unavailable folder grants, explain privacy denials, decode legacy text, skip import junk (#10664)
+- fix(desktop): bash prompt hooks, login files, tmux lookup and locale in the terminal (#10661)
+- fix(desktop): make sign-in bring-back and browser import more reliable (#10667)
+- fix(search): trust Gmail DMARC only from the exact mx.google.com authserv-id (#10668)
+- fix(desktop): browser media grants, page-first find, download disk and cleanup fixes (#10665)
+- fix(desktop): offer the default browser first when continuing a sign-in (#10653)
+- fix(ci): let push-checks wait out a lagging validation run listing (#10651)
+- fix(workflow-sdk): look a wrong trigger.* path up as a builder, not the core trigger namespace (#10650)
+- fix(models): keep existing blocks' models, check Auto keys without resolving them (#10649)
+- fix(adoption,website): count only admitted Search MCP calls in the breakdown; withdraw crawled pages that are gone (#10647)
+- fix(schedules): tolerate older servers' schedule responses and keep 15-minute drains on cadence (#10646)
+- fix(emails): say the deprecated-model notice repeats per retired model (#10645)
+- fix(onedrive): default link type and file type so the sdk types them optional (#10643)
+- fix(workflow-code): mark required dropdowns with no default required in sdk types (#10641)
+- fix(schedules): name the range for an out-of-range schedule value instead of calling it required (#10638)
+- fix(workflow-code): point builder hints at builders that exist (#10637)
+- fix(cli): report an edge-blocked whoami as unreachable, not a rejected credential (#10635)
+- fix(cli): rewrite stale sdk declarations in source check (#10634)
+- fix(cli): quote the typed workflow in the apply mismatch hint and tidy recovery text (#10633)
+- fix(api-block): default method to GET so check accepts the optional method the SDK documents (#10636)
+- fix(workflow-code): list container properties and outputs when an unknown name has no near match (#10631)
+- fix(file-search): reject docx markup bombs before parsing and stop requeueing killed builds (#10616)
+- fix(cli): suggest a missing required flag only when the unknown one is spelled like it (#10617)
+- fix(v2): bound workspace source body reservations per caller and 404 the source routes on the mcp host (#10607)
+- fix(workspace-source): count a key-taken refusal on a folder sent by its base in status (#10603)
+- fix(workflow-code): store a raw() branch value as json text when it lifts into rows (#10608)
+- fix(cli): keep exactly named find blocks, the typed --run on retry, and measure only referenced bytes (#10605)
+- fix(cli): keep embedded source resources and catalog --dir inside the caller's working directory (#10606)
+- fix(auth): remove unused OTP fallback and mail recipient logs (#10612)
+- fix(auth): omit verification codes from fallback logs (#10611)
+- fix(search): close gaps from the organization search parity audit (#10609)
+- fix(cli): one --workflow flag across commands; deprecate --workflow-id (#10594)
+- fix(billing): block a failed payer only while the invoice is still owed (#10601)
+- fix(models): send deprecated-model notices only for models Sim runs, including Pi (#10602)
+- fix(test): drop the redundant unstubAllEnvs hook from the chat utils tests (#10598)
+- fix(test): stub NODE_ENV in the chat utils tests instead of replacing process (#10597)
+- fix(search): independent Jira activity listings, Drive and Jira paging, cursor and citation fixes (#10583)
+- fix(connectors): website crawl keeps stored pages behind a site-wide redirect, reads canonical pages on their own (#10582)
+- fix(ci): install e2e browser system packages from apt again, without the .deb cache (#10595)
+- fix(organization-search): hide the block where Search is off, isolate the Slack identity sweep in the People cron (#10589)
+- fix(search): scope GitHub activity searches and split issues from pull requests (#10577)
+- fix(search): page GitLab activity through busy days (#10580)
+- fix(ci): let the Playwright apt cache heal after a failed install (#10592)
+- fix(insights): keep shutdown activity, match inbox turns by message, and show where history starts (#10581)
+- fix(organization-search): prove resume steering end to end, lease Slack refreshes without waiting on another sweep, parse each tool call once (#10591)
+- fix(billing): block a payer on every failed invoice payment (#10579)
+- fix(people): resolve experts only by verified identities, validate SCIM time zones on write, fair Slack identity sweep (#10572)
+- fix(connectors): website links crawl resumes across runs, withdraws out-of-scope pages, dedupes URL variants (#10574)
+- fix(search): align activity, expert and chat history results with search (#10573)
+- fix(gitlab): include archived projects in person-filtered group listings (#10571)
+- fix(workflow-code): leave out stored edges every save drops, so get then apply is a no-op (#10563)
+- fix(search): keep activity paging and labels truthful under busy sources and failures (#10561)
+- fix(organization-search): refuse runs resumed by someone else, single-source operations, surface-neutral shared tools (#10562)
+- fix(cli): pick a trigger in workspace apply --run and skip deployment reads of new workflows (#10539)
+- fix(search): chat history leaves out inbox turns, reads newest first, and uses an indexed scan (#10560)
+- fix(gitlab): keep merge request diffs within a source's code scope and search project commits on basic search (#10551)
+- fix(sim-cli): consistent source command flags and refusals (#10555)
+- fix(workspace-source): locate every finding, hint nested folder creates, and plan managed rows as stored (#10558)
+- fix(workflow-code): warn on unwired container bodies and unhandled guardrails (#10554)
+- fix(connectors): harden website connector sitemap, robots and resume handling (#10556)
+- fix(insights): adoption history audit — consistent sources, buffered writer, UTC day bounds (#10557)
+- fix(workflow-code): name workspace files by path in file() references (#10545)
+- fix(workspace-source): make a renamed workflow folder move its key coherently (#10546)
+- fix(workflow-code): agent-facing semantics copy for guardrails failures, loop results, and params --full (#10543)
+- fix(workflows-as-code): cli apply/run reporting and v2 workflow-source contract (#10542)
+- fix(workspace-source): read apply and plan bodies past 10 MiB, refuse oversized ones locally (#10541)
+- fix(workflow-code): active-field and secret correctness (#10544)
+- fix(billing): answer stripe's refusals to end a trial early with a conflict (#10530)
+- fix(models): mark claude-sonnet-4-5 deprecated (#10529)
+- fix(workflow-code): keep js template escapes verbatim, add table agent tool form, pin create fingerprint (#10528)
+- fix(workflow-code): keep stored values an unchanged source round trip used to rewrite (#10527)
+
+## Other Changes
+
+- test(desktop): wait for the first window before reading quick chat shortcuts (#10689)
+- test(desktop): end-to-end coverage for quit, settings repair, links, browser and file grant flows (#10685)
+- Merge pull request #10676 from simstudioai/codex/auth-session-logging-release
+- docs(self-hosting): document the chat service and stop polling sim cloud status on self-hosted (#10670)
+- docs(library): update how-much-does-it-cost-to-build-and-run-an-ai-agent (#10655)
+- docs(library): update ai-agent-version-control-rollback-platforms (#10658)
+- docs(library): update confluence-knowledge-base-ai-agent-guide (#10656)
+- docs(library): update postgres-mcp-server-ai-agents (#10654)
+- docs(workflow-code): describe agentTool and the source resources manifest accurately (#10648)
+- test(persistence): drop the tie-group ctid order assertion (#10632)
+- docs(workflows-as-code): fix stale comments and docs drift (#10639)
+- chore(workflow-code): rename print doc helper literalText to multilineText (#10630)
+- docs(library): add same-column facts for Sim in the CrewAI alternatives and self-hosted platforms guides (#10628)
+- docs(library): make the Sim case explicit in the Dify alternatives and open-source platforms guides (#10627)
+- docs(library): state self-hosting, per-run billing, and MCP facts for Sim in the Gumloop and Zapier alternatives guides (#10626)
+- docs(library): make Sim's free and low-cost paths explicit in the cheapest and free builder guides (#10625)
+- chore(library): update sim's integration count to 280+ across library posts (#10615)
+- chore(ci): scope test-selection recording to the unit job and fail safe (#10604)
+- chore(deps): bump electron to 43.8.13 and Node to 24.22.3 for security fixes (#10599)
+- docs(library): correct zapier alternatives integration count, lindy and activepieces pricing (#10600)
+- chore(ci): record which unit tests a change reaches, without skipping any (#10593)
+- docs(library): update best-zapier-alternatives (#10590)
+- docs(library): update best-ai-agent-evaluation-platforms-2026 (#10588)
+- docs(library): update best-multi-agent-frameworks-2026 (#10587)
+- docs(library): update best-self-hosted-ai-workflow-automation-platforms-2026 (#10586)
+- docs(library): update best-ai-agent-platforms-2026 (#10585)
+- ci: bump the actions group across 2 directories with 4 updates (#10584)
+- chore(workflows-as-code): remove post-merge leftovers and unify --run handling (#10569)
+- docs(workflow-code): align workspace key, file, exit-9 and guardrails copy with merged behaviour (#10566)
+- docs(workflow-code): document --run trigger selection, multi-block find, and the root AGENTS.md pointer (#10550)
+- chore(workflow-sdk): drop unused codegen exports and alias indirection (#10549)
+- chore(deps): bump glob, react-email, and engine.io for security fixes (#10552)
+
+## Contributors
+
+- @dependabot[bot]
+- @mzxchandra
+- @waleedlatif1
+
+[View changes on GitHub](https://github.com/simstudioai/sim/compare/v0.9.71...v0.9.72)]]></description>
+        </item>
+      
+        <item>
+          <title>helm-chart-1.18.0</title>
+          <link>https://github.com/simstudioai/sim/releases/tag/helm-chart-1.18.0</link>
+          <guid isPermaLink="true">https://github.com/simstudioai/sim/releases/tag/helm-chart-1.18.0</guid>
+          <pubDate>Thu, 03 Dec 2026 18:49:24 GMT</pubDate>
+          <description><![CDATA[A Helm chart for Sim - the open-source AI workspace where teams build, deploy, and manage AI agents]]></description>
+        </item>
+      
+        <item>
+          <title>helm-chart-1.16.0</title>
+          <link>https://github.com/simstudioai/sim/releases/tag/helm-chart-1.16.0</link>
+          <guid isPermaLink="true">https://github.com/simstudioai/sim/releases/tag/helm-chart-1.16.0</guid>
+          <pubDate>Thu, 03 Dec 2026 00:50:19 GMT</pubDate>
+          <description><![CDATA[A Helm chart for Sim - the open-source AI workspace where teams build, deploy, and manage AI agents]]></description>
+        </item>
+      
+        <item>
+          <title>v0.9.71</title>
+          <link>https://github.com/simstudioai/sim/releases/tag/v0.9.71</link>
+          <guid isPermaLink="true">https://github.com/simstudioai/sim/releases/tag/v0.9.71</guid>
+          <pubDate>Mon, 30 Nov 2026 22:58:13 GMT</pubDate>
+          <description><![CDATA[## Features
+
+- feat(library): Best Platforms for Building Internal Tools Powered by AI Agents (#10512)
+- feat(library): Dify vs n8n: Which Should Self Hosted AI Workflow Teams Choose? (#10513)
+- feat(library): n8n vs LangChain: Which Should Teams Use for AI Agent Workflows? (#10511)
+- feat(library): Dust vs n8n vs Gumloop for Company Knowledge and Workflow Automation (#10510)
+- feat(library): Google ADK vs LangGraph vs Pydantic AI: Which Is Best for Production Agents? (#10509)
+
+## Bug Fixes
+
+- fix(billing): hold Mothership fal video and audio generation to paid payers (#10525)
+- fix(onepassword): refuse item patches whose path reaches nothing (#10522)
+- fix(desktop-terminal): follow alternate-screen switches in stream order (#10523)
+- fix(billing): refuse plan changes during a pro trial (#10520)
+- fix(desktop-terminal): keep a fast command's output when its start and end markers share a read (#10504)
+- fix(mcp): accept client-posted JSON-RPC responses on workflow MCP servers (#10508)
+- fix(onepassword): bound item patches and refuse ones that change nothing (#10506)
+
+## Other Changes
+
+- docs(library): update best-dust-alternatives-2026 (#10519)
+- docs(library): update best-microsoft-copilot-studio-power-automate-alternatives (#10518)
+- docs(library): update best-pipedream-alternatives-2026 (#10517)
+- docs(library): update best-workato-alternatives-ai-agents-2026 (#10516)
+- docs(library): update llms-vs-ai-agents (#10515)
+
+## Contributors
+
+- @waleedlatif1
+
+[View changes on GitHub](https://github.com/simstudioai/sim/compare/v0.9.70...v0.9.71)]]></description>
+        </item>
+      
+        <item>
+          <title>v0.9.70</title>
+          <link>https://github.com/simstudioai/sim/releases/tag/v0.9.70</link>
+          <guid isPermaLink="true">https://github.com/simstudioai/sim/releases/tag/v0.9.70</guid>
+          <pubDate>Sun, 29 Nov 2026 01:49:25 GMT</pubDate>
+          <description><![CDATA[## Bug Fixes
+
+- fix(onepassword): apply item patches to the item's own fields only (#10505)
+- fix(billing): send the trial reminder only for a trial still running (#10503)
+
+## Contributors
+
+- @waleedlatif1
+
+[View changes on GitHub](https://github.com/simstudioai/sim/compare/v0.9.69...v0.9.70)]]></description>
+        </item>
+      
+        <item>
+          <title>v0.9.69</title>
+          <link>https://github.com/simstudioai/sim/releases/tag/v0.9.69</link>
+          <guid isPermaLink="true">https://github.com/simstudioai/sim/releases/tag/v0.9.69</guid>
+          <pubDate>Sat, 28 Nov 2026 23:07:57 GMT</pubDate>
+          <description><![CDATA[## Features
+
+- feat(library): Microsoft Power Automate Pricing: Costs for IT and Automation Teams (#10490)
+- feat(library): LangChain vs LlamaIndex: Which Is Better for Production RAG and Agents? (#10489)
+- feat(library): Gumloop Pricing: Plans, Credits, and Costs for Scaling Teams (#10488)
+- feat(library): Which AI Agent Platforms Do Teams Actually Use in Production in 2026? (#10485)
+- feat(library): Make.com Pricing: Credits, Plans, and When AI Agents Cost Less (#10484)
+
+## Improvements
+
+- improvement(comparisons): answer-first Sim vs Make page with a worked credit example (#10499)
+
+## Bug Fixes
+
+- fix(executor): never expand env placeholders carried by run data (#10501)
+- fix(realtime): cap batch-add-blocks per message and per workflow (#10495)
+- fix(media): cap ffmpeg output size while writing, not after (#10500)
+- fix(tables): re-check access on the open table event stream (#10494)
+- fix(realtime): disconnect sockets whose session has ended (#10496)
+- fix(chat): stop email OTP verification from revealing the allow-list (#10498)
+- fix(realtime): cap batch operation frames and persist positions in one statement (#10497)
+- fix(neo4j): keep the TLS relay's error handling for its whole lifetime (#10493)
+- fix(mcp): answer 400 when MCP OAuth URL is refused by egress policy (#10492)
+- fix(neo4j): connect TLS sessions to the validated address (#10481)
+- fix(mcp): name the reason on the workflow MCP serve route's malformed-message 400s (#10482)
+
+## Other Changes
+
+- docs(library): update langchain-vs-langgraph (#10491)
+- docs(library): update best-vellum-alternatives-2026 (#10487)
+- docs(library): update crewai-vs-langgraph-vs-autogen (#10486)
+
+## Contributors
+
+- @waleedlatif1
+
+[View changes on GitHub](https://github.com/simstudioai/sim/compare/v0.9.68...v0.9.69)]]></description>
+        </item>
+      
+        <item>
+          <title>v0.9.68</title>
+          <link>https://github.com/simstudioai/sim/releases/tag/v0.9.68</link>
+          <guid isPermaLink="true">https://github.com/simstudioai/sim/releases/tag/v0.9.68</guid>
+          <pubDate>Sat, 28 Nov 2026 13:02:39 GMT</pubDate>
+          <description><![CDATA[## Improvements
+
+- improvement(library): add the Sim Pro free trial to the startup pricing and free builders posts (#10468)
+
+## Bug Fixes
+
+- fix(copilot): reopen the chat when its delete fails, unless another chat took its place (#10480)
+- fix(auth): clean up the anonymous audit row from the malformed sign-in integration test (#10479)
+- fix(copilot): block duplicate chat deletes and leave the open chat first (#10476)
+- fix(mcp): name the reason on MCP route 400 log lines (#10475)
+- fix(db): vacuum embedding_search at 2% churn so dead rows stop slowing KB search (#10477)
+- fix(mcp): return 400 from test-connection when the server hostname does not exist (#10474)
+- fix(mongodb): connect to exactly the validated host (#10473)
+- fix(api): accept the pre-v0.9.66 v2 names as deprecated aliases (#10472)
+- fix(security): answer malformed sign-in bodies with 400, trim provider error logs, 409 on reused desktop requests (#10471)
+- fix(billing): tighten self-serve checkout and Enterprise reconciliation (#10470)
+- fix(billing): refuse self-serve Enterprise checkout with a client error (#10469)
+
+## Contributors
+
+- @waleedlatif1
+
+[View changes on GitHub](https://github.com/simstudioai/sim/compare/v0.9.66...v0.9.68)]]></description>
+        </item>
+      
+        <item>
+          <title>v0.9.67</title>
+          <link>https://github.com/simstudioai/sim/releases/tag/v0.9.67</link>
+          <guid isPermaLink="true">https://github.com/simstudioai/sim/releases/tag/v0.9.67</guid>
+          <pubDate>Fri, 27 Nov 2026 22:59:01 GMT</pubDate>
+          <description><![CDATA[## Features
+
+- feat(library): How Do You Build a Ramp, Brex, or SAP Concur AI Agent for Expense Review? (#10466)
+- feat(library): How Do You Build a Governed SAP S/4HANA AI Agent for Procurement? (#10465)
+- feat(library): Best Datadog Bits AI Alternatives for Incident Response: 6 AI SRE Options Compared (#10463)
+- feat(search-assistant): person filter and people directory lookup for the organization Assistant (#10451)
+- feat(search-mcp): involving person filter on live search (#10439)
+- feat(search-mcp): look up people in the organization directory (#10435)
+- feat(search-mcp): chat continues a conversation by chatId (#10438)
+- feat(search-mcp): read_document reads pasted source links (#10434)
+- feat(library): Enterprise AI Agent Platform RFP Template With Weighted Scoring (#10425)
+- feat(library): Can Linear Automate Bug Triage Using AI Agents? A Practical Sim Guide (#10427)
+- feat(workflows): allow and mock child-workflow blocks, and mock from a recorded run (#10413)
+- feat(library): Microsoft Copilot Studio Pricing: Costs, Credits, and Licensing Explained (#10405)
+- feat(library): Zapier Agents: What Can They Do, How Much Do They Cost, and Where Do They Stop? (#10406)
+- feat(library): Build a Multi-Agent Research System: A Step-by-Step Guide (#10407)
+- feat(library): How Do Real Estate Brokerages Run Governed AI Agents for Lead Follow-Up? (#10408)
+- feat(library): How Do You Build a Governed Apollo Enrichment Agent for CRM Data Quality? (#10409)
+- feat(workflows): dry runs stub reads that depend on a stubbed write, and flag MCP tools servers call read-only (#10416)
+- feat(workflows): dry runs stub code's network writes instead of listing code unchecked (#10412)
+- feat(workflows): side-effect-free dry runs (#10402)
+- feat(logs): record which deployment version of a child workflow ran (#10383)
+- feat(billing): self-serve Enterprise billing — auto-pay, quarterly seat true-ups, on-demand overage (#10374)
+- feat(slack): stream an Agent's tool-call timeline without its text (#10370)
+- feat(library): Workato Pricing: Costs, Cost Drivers, and When AI Agents Cost Less (#10366)
+- feat(library): What Are the Best Glean Alternatives, and How Much Does Glean Cost? (#10368)
+- feat(library): Salesforce Agentforce Pricing: What IT and Salesforce Owners Pay (#10367)
+- feat(library): n8n Pricing: Cloud, Self-Hosted, and Enterprise Costs Explained (#10364)
+- feat(library): How Do You Map AI Agent Governance Controls to ISO 42001 and the NIST AI RMF? (#10365)
+- feat(library): How Do You Build a Governed AI Agent for ServiceNow IT Service Requests? (#10353)
+- feat(library): How Do You Build a Governed AI Agent for Greenhouse Recruiting Operations? (#10347)
+- feat(library): Atlassian Service Accounts for AI Agents in Jira and Confluence (#10348)
+- feat(billing): card-required Pro free trial with a capped allowance (#10330)
+
+## Improvements
+
+- improvement(sim-cli): clearer run, parse and JSON-shape refusals (#10458)
+- improvement(workflow-code): sim workspaces source apply --run tests workflows, gating deployments/ (#10450)
+- improvement(workflow-code): one primer for coding agents and mothership, pre-installed typescript (#10449)
+- improvement(sim-cli): name source find in the workspace primer's debug rules (#10447)
+- improvement(workflow-code): fewer agent turns on the source loop: apply --run, get by name, tail-safe output (#10440)
+- improvement(config): one resolver for projected server switches, plus audit follow-ups (#10430)
+- improvement(workflow-code): primer patterns, a lean AGENTS.md, and output paths checked per operation (#10419)
+- improvement(workflows): one short name per run concept, and a deploy that never suggests a live run (#10418)
+- improvement(tools): dry-run placeholders echo what common write requests determine (#10410)
+- improvement(cli): say what is live after a deploy, and run a pinned deployment version (#10411)
+- improvement(workflows): dry-run placeholders echo the writes they stand in for (#10404)
+- improvement(tools): declare a read/write effect on every tool (#10401)
+- improvement(workflows): agent-benchmark fixes for JSON refs, export, subflow moves and rerun-from-block (#10399)
+- improvement(cli): primer names the child-workflow call and scopes the both-renamed rule (#10395)
+- improvement(workflow-code): agent efficiency — typed child results, commands use the source directory's workspace, primer and cookbook fixes (#10388)
+- improvement(desktop-e2e): one shared harness with a bounded quit, flake fixes, and a trimmed suite (#10390)
+- improvement(workflow-code): round 11 audit — fix found bugs, remove dead and compatibility code, one home for shared rules (#10379)
+- improvement(landing): homepage FAQ for category questions and a startup pricing comparison (#10371)
+- improvement(workflow-code): v9 benchmark findings (table row shape, retry and child result rules, ops help, column types, queryRows paging) (#10361)
+- improvement(workflow-code): source check type-checks with the pinned TypeScript (#10345)
+- improvement(mothership): shadow-check worker stream frames against the contract schemas (#10354)
+- improvement(workflow-code): clean slate for workflows and workspace as code (#10344)
+- improvement(sim-cli): upgrade commander 15, chalk 6 and babel 8 (#10350)
+- improvement(mothership): use the synced replay-end frame contract (#10352)
+- improvement(workflow-code): adopt, troubleshooting and how-it-works docs, slim sdk readme (#10343)
+- improvement(workflow-code): recommend the batched edit loop in the agent primer, help and docs (#10338)
+- improvement(workflow-code): remove agent traps from table keys, Function results, resume ids and builder names (#10336)
+- improvement(workflow-code): lean agent path for source get, params and help, and typed Function results in JSON fields (#10335)
+- improvement(workflow-code): agent DX from the v8 benchmark, CLI conventions, and an env-number audit (#10333)
+- improvement(workflow-code): reorganize the workflows-as-code docs with generated exit-code, diagnostic and limit references (#10334)
+- improvement(workflows): a clean errorMessage on Function errors and table writes report ignored columns (#10328)
+
+## Bug Fixes
+
+- fix(workflow-code): final pre-release audit of workflows as code (#10461)
+- fix(cli): carry every notice on a successful result inside JSON and YAML (#10460)
+- fix(cli): carry result notes inside JSON and YAML results (#10452)
+- fix(billing): release audit follow-ups for v0.9.66 billing (#10457)
+- fix(sim-cli): release audit follow-ups for the source loop (#10459)
+- fix(release): pair streamed workflow tool versions by raw name, admin link lookups read 403 as unreachable (#10455)
+- fix(confluence): dry-run echo accepts a numeric space id (#10453)
+- fix(search-mcp): skip Slack for an email person filter without users:read.email, and quote Gmail person addresses (#10454)
+- fix(sim-cli): keep the workflow primer within its byte budget (#10448)
+- fix(search-mcp): admin GitLab links locate only files the reader may open (#10445)
+- fix(sim-cli): point the workflow primer's table scope at commands every agent can run (#10444)
+- fix(cli): comma lists, stale table types hint, and block version note (#10443)
+- fix(workflow-code): json-text mapping escaping, client bundle, source find follow-ups (#10446)
+- fix(workflow-code): json-text input mappings, wiring beside blocks, source find (#10442)
+- fix(billing): release audit follow-ups for v0.9.66 (#10433)
+- fix(models): say why sim-auto is refused and tidy release follow-ups (#10437)
+- fix(release): workflow-code audit follow-ups for v0.9.66 (#10441)
+- fix(release-audit): v0.9.66 follow-ups for dry runs, tool effects and the desktop watchdog (#10436)
+- fix(release): child version on streamed custom tools and placeholder-carrying dry-run outputs (#10431)
+- fix(copilot): only accept feedback on the caller's own chat (#10429)
+- fix(desktop-e2e): drive Full file access through Sim's real Desktop settings page again (#10432)
+- fix(landing): align homepage FAQ SOC 2 wording and refresh startup pricing post (#10428)
+- fix(blocks): output conditions match what each operation's tool returns (#10414)
+- fix(workflow-code): scope the check's W_JSON_REF_UNTYPED to fields that store a reference anew (#10400)
+- fix(desktop): skip Electron's visibility listener on a destroyed window (#10398)
+- fix(schedules): re-examine stranded schedule claims within minutes instead of seven days (#10397)
+- fix(desktop): a quit can no longer hang on a fatal main-process error (#10396)
+- fix(markdown-viewer): wait for ProseMirror's post-focus selection sync before the keyboard selection proof (#10391)
+- fix(emcn): a modal over a native surface takes keys as soon as it takes focus (#10393)
+- fix(ci): retry a failed job-status poll while http e2e jobs wait for the build (#10392)
+- fix(billing): Free plan shows the trial up front, search joins the hosted-key gate, trial and plan-end emails (#10389)
+- fix(billing): annual plans include a year of credits, plan switches rebase the usage limit (#10386)
+- fix(pricing): comparison table matches enforced limits, annual price shown to the cent (#10387)
+- fix(desktop-e2e): let the user's click focus the page before reloading in the leave-page Escape check (#10385)
+- fix(desktop-browser): wait for the first page before the action records page state, inside its cancellation (#10384)
+- fix(scim): scope the managed-membership lock to workspaces the member's directory groups map (#10381)
+- fix(desktop-browser): wait for a new tab's first page before calling it blank (#10382)
+- fix(desktop): answer local-file consent dialogs through the shared closing-dialog helper (#10380)
+- fix(network): run the Bun-runtime gateway check in the integration tier (#10378)
+- fix(mothership): strip unknown resource owner keys and tighten contract follow-ups (#10376)
+- fix(test): seed permission-import grants in index order so the 1M-row continuation test stays in budget (#10377)
+- fix(testing): time scaling checks by thread CPU time so a contended runner cannot skew the ratio (#10375)
+- fix(e2e): isolate markdown-viewer checks from a deleted fixture and WebKit's cancelled RSC fetches (#10373)
+- fix(db): give push-managed databases the bytewise order_key collation (#10372)
+- fix(landing): align public compliance claims with audit status (#10369)
+- fix(workflow-code): release review follow-ups for #10356 (#10362)
+- fix(models): accept local ollama models in fallback rows like the model field (#10360)
+- fix(billing): trial-aware usage card, personal-only trial credit base, trial_card user_id index (#10358)
+- fix(helm): validate the vLLM and LiteLLM base URLs as URIs (#10357)
+- fix(workflow-code): keep one babel major so the app image builds (#10355)
+- fix(models): route tagged ollama names that share a cloud prefix to ollama (#10351)
+- fix(models): accept models ollama can serve and refuse a denied sim-auto (#10341)
+- fix(seo): link to rendered n8n import instructions (#10339)
+- fix(models): stop resolving sim-auto to ollama outside the model router (#10332)
+- fix(mothership): classify a cancel the worker reports as an explicit stop (#10329)
+
+## Other Changes
+
+- docs(library): update govern-ai-agents-multiple-teams-enterprise-workspace (#10464)
+- docs(library): update ai-agent-orchestration-frameworks-explained (#10462)
+- test(desktop): cover authorized terminal runs and dialog result text in e2e (#10456)
+- docs(library): update best-flowise-alternatives-2026 (#10424)
+- docs(library): update langgraph-alternatives (#10426)
+- chore(mothership): regenerate the tool catalog for the sample run flag (#10420)
+- chore(deps): pick up ws, undici, and electron security patches (#10417)
+- docs(library): update how-to-create-an-ai-agent (#10415)
+- chore(mothership): regenerate the tool catalog for the workflow-tests description (#10403)
+- ci: bump the actions group across 2 directories with 4 updates (#10363)
+- docs(self-hosting): note the retired NEXT_PUBLIC switch twins in the 1.15 upgrade notes (#10359)
+- docs(library): update best-ai-agents-for-slack (#10346)
+- docs(library): update n8n-alternatives (#10349)
+- chore(config): retire the remaining NEXT_PUBLIC_* flag twins (#10342)
+- chore(cleanup): finish the whitelabel, Redis and self-hosted provider leftovers (#10331)
+- chore(db): drop whitelabel_settings and rate_limit_bucket, remove the abort rewrite (#10303)
+
+## Contributors
+
+- @waleedlatif1
+
+[View changes on GitHub](https://github.com/simstudioai/sim/compare/v0.9.66...v0.9.67)]]></description>
+        </item>
+      
+        <item>
+          <title>helm-chart-1.15.5</title>
+          <link>https://github.com/simstudioai/sim/releases/tag/helm-chart-1.15.5</link>
+          <guid isPermaLink="true">https://github.com/simstudioai/sim/releases/tag/helm-chart-1.15.5</guid>
+          <pubDate>Fri, 27 Nov 2026 20:25:25 GMT</pubDate>
+          <description><![CDATA[A Helm chart for Sim - the open-source AI workspace where teams build, deploy, and manage AI agents]]></description>
+        </item>
+      
+        <item>
+          <title>v0.9.66</title>
+          <link>https://github.com/simstudioai/sim/releases/tag/v0.9.66</link>
+          <guid isPermaLink="true">https://github.com/simstudioai/sim/releases/tag/v0.9.66</guid>
+          <pubDate>Mon, 23 Nov 2026 01:54:18 GMT</pubDate>
+          <description><![CDATA[## Bug Fixes
+
+- fix(pii): read the PII concurrency settings through envNumber (#10326)
+
+## Contributors
+
+- @waleedlatif1
+
+[View changes on GitHub](https://github.com/simstudioai/sim/compare/v0.9.65...v0.9.66)]]></description>
+        </item>
+      
+        <item>
+          <title>v0.9.65</title>
+          <link>https://github.com/simstudioai/sim/releases/tag/v0.9.65</link>
+          <guid isPermaLink="true">https://github.com/simstudioai/sim/releases/tag/v0.9.65</guid>
+          <pubDate>Mon, 23 Nov 2026 00:45:30 GMT</pubDate>
+          <description><![CDATA[## Features
+
+- feat(library): How Do You Set Up an AI Center of Excellence for AI Agents? (#10312)
+- feat(library): AI Acceptable Use Policy Template for IT and Security Teams (#10311)
+- feat(library): How Do You Combine Deterministic Logic and AI Agents in One Workflow? (#10297)
+- feat(library): What Are the Main Security Risks of AI Agents and How Do You Control Them? (#10296)
+- feat(library): How Do Enterprises Build an Internal AI Agent Registry? (#10295)
+- feat(library): AI Agent Hosting: Where Should IT Run Production Agents? (#10294)
+- feat(library): Shadow AI Detection and Governance: A Practical Guide for IT Leaders (#10293)
+- feat(editor): replace monaco with pierre's editor, parse user code with babel (#10250)
+- feat(models): add Gemini 4 Neon/Hydrogen/Carbon, GPT-6.2 Astra/Sol, GPT Image 2.6 (#10247)
+- feat(library): How Do You Build a Twilio SMS AI Agent for Customer Notifications? (#10243)
+- feat(library): How to Migrate From OpenAI Agent Builder Before the November 30, 2026 Shutdown (#10242)
+- feat(library): Visual AI Agent Builder vs Code First Framework: How Technical Teams Should Choose (#10241)
+- feat(diff): render diffs with Pierre diffs and share one syntax palette (#10234)
+- feat(computer-use): edit calendar events and add to contacts through app commands (#10228)
+- feat(comparisons): add Sim vs Dify and Sim vs Relevance AI comparison pages (#10224)
+- feat(computer-use): find and update reminders through app commands (#10222)
+- feat(mcp): enable code mode for every caller and remove the mcp-code-mode flag (#10223)
+- feat(mothership): expose owner entitlements to the workbench as SIM_ENTITLEMENTS (#10218)
+- feat(workflow-code): workflows and workspace as code (#10129)
+
+## Improvements
+
+- refactor(workflow-code): final-state audit cleanup (#10318)
+- improvement(workflow-code): v7 benchmark residuals (column-name hints, retry docs, workspace-less errors) (#10306)
+- improvement(workflow-code): agent DX and check/server parity from the v6 benchmark (#10305)
+- improvement(workflow-code): server hardening, flaky test root causes, and agent DX across the source loop (#10287)
+- improvement(ci): drop the e2e build's persistent compiler cache (#10281)
+- refactor(workflow-code): simplify the source dir lock release and drop casts from the QA fixes (#10276)
+- improvement(config): derive enterprise flags from one registry, add REGISTRATION_MODE, merge vLLM and LiteLLM (#10271)
+- improvement(library): answer OpenAI SDK, Assistants API, and worth-it questions on the Sim vs n8n vs AgentKit post (#10268)
+- improvement(ci): install e2e browser system packages from a per-image cache (#10258)
+- improvement(ci): turn off crash durability on throwaway CI postgres (#10251)
+- improvement(models): retire deep research, refresh model lifecycle, pricing, and reseller catalogs (#10255)
+- improvement(ci): start http e2e jobs beside the e2e build (#10244)
+- refactor(workflow-code): source pipeline plan/commit split, one findings bound, CLI source-dir split (#10238)
+- improvement(hooks): check only changed files and affected workspaces before push (#10233)
+- improvement(ci): run the large permission import e2e beside organization search (#10225)
+
+## Bug Fixes
+
+- fix(realtime): report liveness only on the public health probe (#10324)
+- fix(tools): pin v2 tool execution credentials to the request workspace (#10323)
+- fix(copilot): hold app tools to the turn secret authority (#10320)
+- fix(uploads): reject dot-segment storage keys before authorization and Azure Blob (#10314)
+- fix(execution): bound large-value reads by their declared size (#10322)
+- fix(workspace-forking): scope fork-sync document copies to the source workspace (#10321)
+- fix(inbox): require an authenticated sender before an allow-listed address is admitted (#10319)
+- fix(credentials): apply credential membership to single-credential lookups (#10317)
+- fix(billing): reserve Sim's hosted model and tool keys for paid plans (#10313)
+- fix(table-cells): parse currency input in linear time (#10316)
+- fix(files): bind sim-page navigation messages to the preview frame (#10315)
+- fix(workflows): keep condition and router branch connections when an edit re-sends the branches (#10307)
+- fix(workflow-code): release review follow-ups for the knowledge download cap, regex hardening and skill docs (#10304)
+- fix(hooks): skip local lint and type-check when the working tree differs from the pushed commit (#10302)
+- fix(models): keep retired models out of catalog recommendations and run the pre-push artifact check without origin/staging (#10301)
+- fix(sim-cli): take over a stale source lock whose owner file was left empty or cut short (#10300)
+- fix(providers): bill cached prompt tokens at the cached rate for the remaining Chat Completions providers (#10284)
+- fix(cli): read @file arguments saved as UTF-16LE or with a byte-order mark (#10298)
+- fix(workflow-code): bound lock parsing and rename inference, and close check/server parity gaps (#10285)
+- fix(sim-cli): publish when bundled packages change, complete third-party licenses, and fix docs drift (#10279)
+- Revert "fix(files): keep the reader's caret when the markdown editor settles (#10263)" (#10263)
+- fix(executor): a loop whose condition cannot be evaluated fails instead of ending early as success (#10282)
+- fix(docs): close the Redis client so the docs provider e2e exits (#10280)
+- fix(public-shares): retry a public read when the shared file is saved mid-read (#10278)
+- fix(executor): keep the condition-join loop test off the Redis-backed isolate lease (#10275)
+- fix(workflow-code): staging QA fixes for runtime, promote, workspace and CLI source (#10262)
+- fix(e2e): distinguish WebKit viewport diagnostics from editor errors (#10270)
+- fix(files): avoid stale editor views on cached navigation (#10266)
+- fix(e2e): restore the keyboard-only markdown selection and wait for it to apply (#10265)
+- fix(files): keep the reader's caret when the markdown editor settles (#10263)
+- fix(markdown): preserve formatting and literal text on paste (#10261)
+- fix(editor): apply external updates to the code editor as the span that changed (#10259)
+- fix(workspace-source): retry blobs a sweep kept even when the next sweep starts in the same millisecond (#10256)
+- fix(ci): bound the e2e build wait and the suite separately (#10257)
+- fix(workflow-code): correctness, safety and speed for workflows and workspace as code (#10237)
+- fix(executor): selected outputs no longer fail runs that call a child workflow (#10232)
+- fix(computer-use): tighten app-command update confirmations (#10236)
+- fix(workflow-code): DX fixes from the staging A/B runs (#10229)
+- fix(desktop): fix the races behind retried e2e checks and stop retrying in CI (#10235)
+- fix(mcp): word the code-mode deadline timeout like any other timeout (#10227)
+- fix(workflow-code): staging QA fixes for workflows and workspace as code (#10220)
+- fix(redis): give chat its own per-user byte budget and name sizes in payload-limit errors (#10219)
+
+## Other Changes
+
+- docs(library): update best-ai-agents-for-scheduling-and-calendar-management-in-2026 (#10308)
+- docs(library): update best-ai-agents-for-recruiting-teams (#10309)
+- docs(library): update best-conversational-ai-platforms-crm-helpdesk (#10310)
+- docs(library): update best-voice-ai-agent-builders-phone-support-2026 (#10292)
+- docs(library): update best-chatgpt-alternatives-ai-agents-workflow-automation (#10291)
+- docs(library): update ai-agents-asana-monday-task-automation (#10290)
+- docs(library): update control-ai-agent-spend-across-teams (#10289)
+- docs(library): update salesforce-ai-agent-lead-scoring-workflow (#10288)
+- chore(cleanup): simplify what the Redis, config and removal changes left behind (#10286)
+- chore(mothership): take the worker's typed stream contract, own telemetry names in Sim, and rename go-era names to worker (#10273)
+- chore(cleanup): drop leftover white-labeling claims and fix the Helm env collision count (#10277)
+- chore(redis): require Redis and remove the no-Redis fallbacks (#10272)
+- chore(cleanup): remove dead chart options, the playground and legacy chat routes; contract retired DB objects (#10269)
+- test(knowledge): report the window walk's index condition, filter and loops when it reads past its bound (#10267)
+- chore(ci): refresh integration shard weights from the latest staging validation (#10260)
+- chore(mothership): take the remaining contracts from the worker and drop the Go contract generators (#10264)
+- chore(scripts): enforce generate/check pairs and regenerate every artifact with bun run generate (#10254)
+- chore(sdk): generate the SDK fixture catalog from a script and add a generate-all umbrella (#10253)
+- chore(models): regenerate SDK fixture catalog (#10252)
+- chore(whitelabeling): remove whitelabeling and its branding plumbing (#10246)
+- docs(workflows): add large data page with size limits and loop result guidance (#10245)
+- docs(library): update best-ai-agents-support-ticket-triage (#10240)
+- docs(library): update best-ai-agents-web-scraping-market-research (#10239)
+- chore(ci): correct how the search-permissions job exercises the CLI (#10231)
+- chore(ci): document the search-permissions acceptance job (#10230)
+
+## Contributors
+
+- @b84330808
+- @waleedlatif1
+
+[View changes on GitHub](https://github.com/simstudioai/sim/compare/v0.9.64...v0.9.65)]]></description>
+        </item>
+      
+        <item>
+          <title>helm-chart-1.15.2</title>
+          <link>https://github.com/simstudioai/sim/releases/tag/helm-chart-1.15.2</link>
+          <guid isPermaLink="true">https://github.com/simstudioai/sim/releases/tag/helm-chart-1.15.2</guid>
+          <pubDate>Mon, 23 Nov 2026 00:31:02 GMT</pubDate>
+          <description><![CDATA[A Helm chart for Sim - the open-source AI workspace where teams build, deploy, and manage AI agents]]></description>
+        </item>
+      
+        <item>
+          <title>v0.9.63</title>
+          <link>https://github.com/simstudioai/sim/releases/tag/v0.9.63</link>
+          <guid isPermaLink="true">https://github.com/simstudioai/sim/releases/tag/v0.9.63</guid>
+          <pubDate>Thu, 19 Nov 2026 00:50:39 GMT</pubDate>
+          <description><![CDATA[## Features
+
+- feat(search): import large permission snapshots in bounded parts (#10191)
+- feat(library): Best AI Agent Platforms for University Student Services and IT (#10161)
+- feat(library): What Do Enterprise AI Agent Platforms Charge for SSO and Audit Logs? (#10163)
+- feat(library): How Do AI Agents Triage Security Alerts With Human Approval? (#10162)
+- feat(library): AI Agent Skills for Business Teams: A 30-Day Learning Guide (#10160)
+
+## Improvements
+
+- improvement(computer-use): name the activation step when an element refuses an advertised action (#10189)
+- improvement(seo): clarify buying guides and migration checks (#10184)
+- improvement(docs): publish the People guide (#10154)
+- improvement(pii): mask texts with many matches in linear time and retry failed chunks three times (#10151)
+- improvement(search): name each Search MCP result's sender, owner or organizer (#10153)
+- improvement(mothership): keep workflow test-run results inside the agent window (#10147)
+- improvement(search): drop unusable citation IDs and title-only previews from Search MCP results (#10143)
+- improvement(landing): add pricing faq and drop retired sdk claims from llms.txt (#10140)
+
+## Bug Fixes
+
+- fix(integrations): hide retired hugging face providers, encode posthog ids, and trim zep final ids (#10190)
+- fix(integrations): keep saved output references valid and encode firecrawl job ids (#10187)
+- fix(computer-use): observe an app's floating and panel-level windows (#10188)
+- fix(integrations): reject invalid kalshi order flags and anchor the arxiv link match (#10186)
+- fix(integrations): close follow-ups from the integration validation audits (#10183)
+- fix(integrations): validate firecrawl, context.dev, apify, bright data, browser use, reducto, pulse and extend (#10180)
+- fix(integrations): validate clerk, crowdstrike, infisical, ketch, onepassword, persona, rootly (#10171)
+- fix(integrations): validate polymarket, kalshi, sftp, ssh, smtp, jupyter and temporal (#10181)
+- fix(integrations): validate spotify, buffer (#10175)
+- fix(integrations): validate quiver, thrive, profound, agentphone, sendblue, linq, quartr (#10178)
+- fix(integrations): validate mongodb, neo4j and upstash (#10172)
+- fix(integrations): validate exa, tavily, serper, linkup, parallel ai, perplexity, jina, duckduckgo, wikipedia and arxiv (#10179)
+- fix(integrations): validate hugging face, elevenlabs, gamma, higgsfield and dspy (#10174)
+- fix(integrations): validate grafana, posthog (#10173)
+- fix(integrations): validate wealthbox, lemlist, emailbison, instantly, attio (#10177)
+- fix(integrations): validate fathom, grain, obsidian and fireflies (#10166)
+- fix(integrations): validate cursor, devin, vercel (#10170)
+- fix(integrations): validate ashby (#10167)
+- fix(integrations): validate google maps, google translate, google bigquery, google books, google appsheet and google pagespeed (#10165)
+- fix(integrations): validate agentmail (#10169)
+- fix(integrations): validate cloudtrail, codepipeline, sqs and ssm (#10168)
+- fix(integrations): validate pinecone, qdrant, elasticsearch and zep (#10164)
+- fix(computer-use): show computer use controls on organization Desktop settings (#10176)
+- fix(pii): describe the mask client's retry budget the way it actually behaves (#10156)
+- fix(landing): anchor the pricing faq section at #faq (#10157)
+- fix(mothership): extend the workflow pickup grace for a view that re-attaches during it (#10152)
+- fix(mothership): cut oversized run errors after projection and collapse long block runs (#10150)
+- fix(lint): use structural placeholders for table input references (#10149)
+- fix(mothership): skip the 30s workflow pickup wait when no chat view is reading (#10148)
+- fix(lint): check table json inputs that hold bare block references (#10146)
+- fix(desktop): show Desktop settings on the organization and account settings surfaces (#10144)
+- fix(search): widen Slack day modifiers so a member's time zone never empties a date window (#10145)
+
+## Other Changes
+
+- test(desktop): stub the computer use availability hook in the prevent-sleep tests (#10182)
+- docs(library): update best-ai-agents-for-it-helpdesk-teams (#10159)
+
+## Contributors
+
+- @waleedlatif1
+
+[View changes on GitHub](https://github.com/simstudioai/sim/compare/v0.9.62...v0.9.63)]]></description>
+        </item>
+      
+        <item>
+          <title>helm-chart-1.11.21</title>
+          <link>https://github.com/simstudioai/sim/releases/tag/helm-chart-1.11.21</link>
+          <guid isPermaLink="true">https://github.com/simstudioai/sim/releases/tag/helm-chart-1.11.21</guid>
+          <pubDate>Thu, 19 Nov 2026 20:02:37 GMT</pubDate>
+          <description><![CDATA[A Helm chart for Sim - the open-source AI workspace where teams build, deploy, and manage AI agents]]></description>
+        </item>
+      
+        <item>
+          <title>v0.9.62</title>
+          <link>https://github.com/simstudioai/sim/releases/tag/v0.9.62</link>
+          <guid isPermaLink="true">https://github.com/simstudioai/sim/releases/tag/v0.9.62</guid>
+          <pubDate>Tue, 17 Nov 2026 19:17:37 GMT</pubDate>
+          <description><![CDATA[## Features
+
+- feat(library): Zapier Pricing at Scale: What Tasks Really Cost and When AI Agents Are Cheaper (#10135)
+- feat(library): How Do You Build a Governed Workday AI Agent for Employee Onboarding and Offboarding? (#10134)
+- feat(library): 6 Best StackAI Alternatives in 2026 After the Asana Acquisition (#10133)
+- feat(library): Top AI Support Copilots vs Autonomous Support Agents in 2026 (#10132)
+- feat(library): How to Pilot an AI Agent Platform Through Security Review (#10131)
+
+## Improvements
+
+- improvement(computer-use): list only what changed in the observation after an action (#10126)
+- improvement(ci): reuse bounded compiler state for acceptance builds (#10127)
+- improvement(ci): omit unused browser maps from acceptance builds (#10125)
+
+## Bug Fixes
+
+- fix(gitlab): scale group discovery and permission-aware search (#10138)
+- fix(ci): restore ESM checks and synchronize docs searches (#10139)
+- fix(billing): withhold hosted Fal.ai image generation from free-plan payers (#10136)
+
+## Other Changes
+
+- ci: bump the actions group across 1 directory with 3 updates (#10130)
+
+## Contributors
+
+- @dependabot[bot]
+- @waleedlatif1
+
+[View changes on GitHub](https://github.com/simstudioai/sim/compare/v0.9.61...v0.9.62)]]></description>
+        </item>
+      
+        <item>
+          <title>v0.9.61</title>
+          <link>https://github.com/simstudioai/sim/releases/tag/v0.9.61</link>
+          <guid isPermaLink="true">https://github.com/simstudioai/sim/releases/tag/v0.9.61</guid>
+          <pubDate>Tue, 17 Nov 2026 07:28:19 GMT</pubDate>
+          <description><![CDATA[## Improvements
+
+- improvement(comparisons): add langchain migration steps and human approval channels (#10124)
+- improvement(search): describe Slack file hits and leave out GitLab sources that grant the reader nothing (#10120)
+- improvement(ci): scope reviewed root audits to their checks (#10121)
+- improvement(resume): resolve a pause point's block from its loop-scoped context id (#10119)
+
+## Bug Fixes
+
+- fix(search): say a Slack file hit can return its full text rather than promising it (#10123)
+
+## Contributors
+
+- @waleedlatif1
+
+[View changes on GitHub](https://github.com/simstudioai/sim/compare/v0.9.60...v0.9.61)]]></description>
+        </item>
+      
+        <item>
+          <title>v0.9.60</title>
+          <link>https://github.com/simstudioai/sim/releases/tag/v0.9.60</link>
+          <guid isPermaLink="true">https://github.com/simstudioai/sim/releases/tag/v0.9.60</guid>
+          <pubDate>Tue, 17 Nov 2026 05:56:53 GMT</pubDate>
+          <description><![CDATA[## Features
+
+- feat(search): add GitLab group sources with per-project permissions (#10107)
+- feat(library): Best AI Agent Platforms for Refund and Purchase Order Approvals in 2026 (#10108)
+- feat(library): How to Replace Brittle Automation Scripts With Reliable AI Agents (#10102)
+
+## Improvements
+
+- perf(sse): split only the newly decoded text in stream line readers (#10118)
+- improvement(library): check sim's integration counts against the catalog (#10113)
+- improvement(computer-use): wait for an app's first observable window after launching it (#10112)
+- improvement(computer-use): report an advertised action the element refuses as unsupported, with the snapshot still valid (#10106)
+
+## Bug Fixes
+
+- fix(library): attribute sim counts by clause and table row, not capitalized words (#10115)
+- fix(search): validate GitLab group scope before permission refresh (#10117)
+- fix(computer-use): find a save panel control's window through its ancestors when it reports none (#10116)
+- fix(pii): tokenize long unbroken runs in linear time so workers stop missing health pings (#10111)
+- fix(computer-use): treat an attribute-unsupported refusal of an advertised action as unsupported (#10109)
+- fix(resume): capture pause block names and keep the resume page off the execution snapshot (#10104)
+- fix(people): answer the cookie consent card in the people e2e so it can't block mobile taps (#10101)
+
+## Other Changes
+
+- docs: match integration counts to the catalog (#10110)
+- docs(library): update best-ai-agent-platforms-hr-employee-questions (#10105)
+
+## Contributors
+
+- @b84330808
+- @waleedlatif1
+
+[View changes on GitHub](https://github.com/simstudioai/sim/compare/v0.9.59...v0.9.60)]]></description>
+        </item>
+      
+        <item>
+          <title>v0.9.59</title>
+          <link>https://github.com/simstudioai/sim/releases/tag/v0.9.59</link>
+          <guid isPermaLink="true">https://github.com/simstudioai/sim/releases/tag/v0.9.59</guid>
+          <pubDate>Mon, 16 Nov 2026 22:52:46 GMT</pubDate>
+          <description><![CDATA[## Features
+
+- feat(library): AI Agent Identity, Credential Management, and Audit Trails: Enterprise Guide (#10092)
+- feat(library): Snowflake and QuickBooks MCP Servers for AI Agents (#10091)
+- feat(library): Glean vs Dust: Which Enterprise AI Platform Should You Choose? (#10090)
+
+## Improvements
+
+- perf(executor): stop re-parsing the whole structured output on every streamed token (#10087)
+
+## Bug Fixes
+
+- fix(integrations): address release review findings on the sweep (#10098)
+- fix(slack): keep refused file reads from suggesting a reconnect and find the download URL for trigger files (#10095)
+- fix(pii): cap each batched NER pass at one window of characters (#10099)
+- fix(gitlab): clarify permission validation failures (#10096)
+- fix(confluence): index text from Caelor Optics HTML macros (#10093)
+- fix(slack): download files from Slack's download URL and never send the token off its file host (#10088)
+- fix(github): encode owner and repo in request paths (#10085)
+- fix(search): follow Slack's file download redirects without carrying the token off its file host (#10084)
+- fix(table): apply filter and sort builder rules pinned on agent tool rows (#10083)
+- fix(search): read the full text of Slack canvases and files instead of the preview (#10082)
+- fix(integrations): close gaps found in the final sweep audit (#10081)
+- fix(integrations): validate dynamics 365, zoho desk, rippling, okta, sailpoint and snowflake (#10072)
+- fix(blocks): read the mapper operation from the tool-call context in j–z blocks (#10078)
+- fix(blocks): read the mapper operation from the tool-call context in internal and a–i blocks (#10077)
+- fix(blocks): read the mapper operation from the tool-call context in google, microsoft and atlassian blocks (#10076)
+- fix(integrations): validate github, gitlab, linear, slack, pagerduty, incident.io, sentry and datadog (#10071)
+- fix(agent): drop tool-row values left from a previous operation (#10080)
+- fix(brex): leave a blank spend-limit buffer unset (#10079)
+- fix(integrations): validate twilio, sendgrid, resend, mailgun, discord, telegram and whatsapp (#10073)
+- fix(integrations): validate shopify, brex, ramp, zoom, calendly, cal.com, typeform, webflow and wordpress (#10074)
+- fix(blocks): read the mapper operation from the tool-call context in aws and infra blocks (#10075)
+- fix(blocks): read the mapper operation from the tool-call context and ratchet raw reads (#10070)
+- fix(providers): mark retired Nebius models and move the default off one (#10069)
+- fix(docs): normalize path separators in the content build on Windows (#10067)
+- fix(pii): bound NER memory per worker so large texts stop OOM-killing Presidio workers (#10068)
+
+## Other Changes
+
+- docs(library): restore faq entries dropped by recent refreshes (#10100)
+
+## Contributors
+
+- @Anandb71
+- @b84330808
+- @mofopeadegoke
+- @waleedlatif1
+
+[View changes on GitHub](https://github.com/simstudioai/sim/compare/v0.9.58...v0.9.59)]]></description>
+        </item>
+      
+        <item>
+          <title>v0.9.58</title>
+          <link>https://github.com/simstudioai/sim/releases/tag/v0.9.58</link>
+          <guid isPermaLink="true">https://github.com/simstudioai/sim/releases/tag/v0.9.58</guid>
+          <pubDate>Sun, 15 Nov 2026 00:43:35 GMT</pubDate>
+          <description><![CDATA[## Features
+
+- feat(library): Microsoft Copilot Studio vs Power Automate: Which Should You Use? (#10047)
+- feat(library): How Do You Build a Governed AI Agent for Microsoft Intune Device Management? (#10045)
+- feat(desktop): quick chat window on a global shortcut (#10025)
+
+## Improvements
+
+- improvement(computer-use): keep an element's id stable across observations (#10046)
+- improvement(egress): route workspace requests through the organization's egress gateway (#10040)
+- improvement(search): log the shape of each search and the source, kind, and size of each read (#10042)
+- improvement(api): log the v2 error code, field, and refusal reason on the request's closing line (#10033)
+- improvement(chat): show background task and scheduled job turns as messages (#10032)
+
+## Bug Fixes
+
+- fix(sandbox): skip interval ticks while the previous one is still in flight (#10063)
+- fix(realtime): keep admin block locks out of write-role graph replaces (#10062)
+- fix(sso): admit callbacks under the provider id the plugin resolved (#10054)
+- fix(copilot): hold callerless runs to the read grant for server tool writes (#10061)
+- fix(sso): refuse SSO callback user writes outside the provider's verified domain (#10060)
+- fix(executor): resume a paused draft run on the graph it paused on (#10057)
+- fix(inbox): require an authenticated sender before an email acts as a workspace member (#10059)
+- fix(helm): reject placeholder secrets and stop shipping them in example values (#10052)
+- fix(webhooks): reject auth that reads an unresolved env-var secret (#10055)
+- fix(workspaces): stop workspace admins from moving the billed account (#10058)
+- fix(mcp): gate public workflow MCP servers on public API governance (#10056)
+- fix(mcp): bound legacy mcp server name and description like the v2 contract (#10053)
+- fix(helm): confine the PII service with its NetworkPolicy whenever pii is enabled (#10051)
+- fix(csp): remove shadowed permissive policy from workflow execute routes (#10050)
+- fix(files): compare Markdown toolbars with their current selection (#10049)
+- fix(computer-use): stop reporting closed menu items past the cap as a truncated state (#10043)
+- fix(files): keep Markdown tables readable while scrolling (#10041)
+- fix(integrations): address release review findings on the integration sweep (#10039)
+- fix(workspaces): hand off a departing member's files without binding every file id (#10038)
+- fix(integrations): resolve agent tool-call operations and align remaining requests with vendor specs (#10036)
+- fix(integrations): address the final release audit findings (#10035)
+- fix(integrations): validate monday, asana, clickup, airtable, notion, supabase, amplitude, box, docusign, and dropbox (#10030)
+- fix(computer-use): read elements reported at infinity without a frame instead of crashing the helper (#10034)
+- fix(integrations): validate zendesk, pipedrive, and intercom against vendor specs (#10028)
+- fix(mailchimp): archive members correctly, add permanent delete, and align requests with the marketing api (#10031)
+- fix(integrations): validate square, quickbooks, oracle fusion, sap, and workday; show the oracle fusion icon (#10029)
+- fix(integrations): validate servicenow, salesforce, and hubspot against vendor docs (#10027)
+- fix(knowledge,files): count knowledge base documents per base and index the modified-order file list (#10026)
+
+## Other Changes
+
+- docs(library): update apache-2-0-vs-fair-code (#10048)
+- docs(library): update can-ai-agents-talk-to-each-other-multi-agent-communication-explained (#10044)
+
+## Contributors
+
+- @waleedlatif1
+
+[View changes on GitHub](https://github.com/simstudioai/sim/compare/v0.9.57...v0.9.58)]]></description>
+        </item>
+      
+        <item>
+          <title>helm-chart-1.11.20</title>
+          <link>https://github.com/simstudioai/sim/releases/tag/helm-chart-1.11.20</link>
+          <guid isPermaLink="true">https://github.com/simstudioai/sim/releases/tag/helm-chart-1.11.20</guid>
+          <pubDate>Sun, 15 Nov 2026 00:30:25 GMT</pubDate>
+          <description><![CDATA[A Helm chart for Sim - the open-source AI workspace where teams build, deploy, and manage AI agents]]></description>
+        </item>
+      
+        <item>
+          <title>v0.9.57</title>
+          <link>https://github.com/simstudioai/sim/releases/tag/v0.9.57</link>
+          <guid isPermaLink="true">https://github.com/simstudioai/sim/releases/tag/v0.9.57</guid>
+          <pubDate>Sat, 14 Nov 2026 00:32:31 GMT</pubDate>
+          <description><![CDATA[## Features
+
+- feat(monaco): add Monaco CRM integration (#10009)
+- feat(computer-use): batch 2-8 actions per call and read app state in one round trip per element (#9995)
+
+## Improvements
+
+- improvement(search): skip the Slack channel lookup on channel-scoped searches and read channel names in any script (#10023)
+- improvement(credentials): hold unsaved keyless subjects so trust policies applied later still match (#10011)
+- improvement(blocks): share the tool-call fallback helper and tidy the Hex/Stripe validation code (#10014)
+- improvement(search): name matching Slack channels and say whether a filtered channel exists (#10007)
+- improvement(search-mcp): log why a batched read returned an error for a document (#10010)
+- improvement(search-mcp): log the field names a rejected tool call's arguments carry (#10003)
+- improvement(computer-use): fold empty layout groups and compact the accessibility tree shown to the model (#9997)
+- improvement(computer-use): remove the activity strip above the chat composer (#9994)
+
+## Bug Fixes
+
+- fix(computer-use): type after a focus click only once the caret is confirmed at the end (#10019)
+- fix(hex): type the block projectVersion output as any and mark category descriptions optional (#10022)
+- fix(credentials): cap the Databricks identity check with a deadline and report no hold for an unheld reconnect subject (#10021)
+- fix(monaco): reject a stage key and a stage ID together on opportunity writes (#10020)
+- fix(slack): let Block Kit messages carry notification text (#10018)
+- fix(desktop-browser): refuse typing behind an unmarked full-screen modal or when no sampled point lands (#10013)
+- fix(computer-use): tighten batch and click-to-focus edge cases from the staging audit (#10012)
+- fix(google-drive): keep the page token an agent passes (#10008)
+- fix(blocks): keep agent-supplied tool args that block mappers remap from dedicated fields (#10006)
+- fix(hex,stripe): validate Hex and Stripe against their API docs (#10005)
+- fix(computer-use): click an editor into focus when Accessibility cannot focus it (#10004)
+- fix(aws-marketplace): check the container license's uncounted usage entitlement so every replica turns Enterprise on (#9996)
+
+## Other Changes
+
+- chore(credentials): move the IAM refusal TSDoc back onto iamFailureMessage (#10024)
+- docs(library): update best-ai-agent-platforms-2026 (#10002)
+- docs(library): update best-ai-agents-invoice-processing-finance-reconciliation-2026 (#10000)
+- docs(library): update open-source-ai-agent-platforms (#10001)
+- docs(library): update best-ai-agents-for-customer-support-automation (#9999)
+- docs(library): update best-ai-agent-marketplaces-template-libraries (#9998)
+
+## Contributors
+
+- @waleedlatif1
+
+[View changes on GitHub](https://github.com/simstudioai/sim/compare/v0.9.56...v0.9.57)]]></description>
+        </item>
+      
+        <item>
+          <title>helm-chart-1.11.18</title>
+          <link>https://github.com/simstudioai/sim/releases/tag/helm-chart-1.11.18</link>
+          <guid isPermaLink="true">https://github.com/simstudioai/sim/releases/tag/helm-chart-1.11.18</guid>
+          <pubDate>Sat, 14 Nov 2026 00:19:55 GMT</pubDate>
+          <description><![CDATA[A Helm chart for Sim - the open-source AI workspace where teams build, deploy, and manage AI agents]]></description>
+        </item>
+      
+        <item>
+          <title>v0.9.56</title>
+          <link>https://github.com/simstudioai/sim/releases/tag/v0.9.56</link>
+          <guid isPermaLink="true">https://github.com/simstudioai/sim/releases/tag/v0.9.56</guid>
+          <pubDate>Fri, 13 Nov 2026 07:20:52 GMT</pubDate>
+          <description><![CDATA[## Features
+
+- feat(demo): auto-confirm demo bookings that came through the verified form and decline the rest (#9976)
+
+## Improvements
+
+- improvement(desktop-browser): let a page finish rendering before observing an action (#9985)
+- improvement(search): shorter Jira any-term budget and a shared batched read budget (#9984)
+- improvement(executor): run the Agent block on the shared model-fallback walk (#9982)
+- improvement(computer-use): allow every app by default, protect sensitive apps, and make per-app approval optional (#9980)
+- improvement(credentials): resolve agent fallback credentials once, Vanta 401 grace, true refusal codes, headless client-credential modes, and registry cleanups (#9977)
+
+## Bug Fixes
+
+- fix(credentials): replay remembered refusals as credential errors, derive the delegable Google services list, and correct a fallback TSDoc (#9993)
+- fix(credentials): offer keyless Google delegation only for services that can be delegated (#9992)
+- fix(aws-marketplace): confirm a container license lapse on a second re-check before switching Enterprise off (#9991)
+- fix(computer-use): refuse Script Editor, Automator and Shortcuts, which run shell commands outside the Terminal control (#9990)
+- fix(search): check the last shortened read window against its budget (#9987)
+- fix(pii): mask texts over spaCy's length limit and drop encoded files from logs (#9979)
+- fix(aws-marketplace): check the container license with CheckoutLicense so AWS's standard buyer policy works (#9981)
+- fix(docker): ship the realtime and migrations images with runtime dependencies only (#9983)
+- fix(desktop): weak-link ScreenCaptureKit so the Computer Use helper loads on macOS 14 and 15 (#9978)
+- fix(docs): copy section permalinks and polish outline navigation (#9972)
+- fix(api): match pause points with jsonb_path_exists so a status-filtered run list stays fast (#9971)
+
+## Other Changes
+
+- chore(pii): drop the over-long text example from the mask client's outage comment (#9989)
+- chore(upgrade): drop the stale Cal.com comment on the sales demo link (#9988)
+- chore(analytics): remove Freebuff ad tracking and the Beluga short-link rewrite (#9974)
+
+## Contributors
+
+- @waleedlatif1
+
+[View changes on GitHub](https://github.com/simstudioai/sim/compare/v0.9.55...v0.9.56)]]></description>
+        </item>
+      
+        <item>
+          <title>v0.9.55</title>
+          <link>https://github.com/simstudioai/sim/releases/tag/v0.9.55</link>
+          <guid isPermaLink="true">https://github.com/simstudioai/sim/releases/tag/v0.9.55</guid>
+          <pubDate>Fri, 13 Nov 2026 01:52:29 GMT</pubDate>
+          <description><![CDATA[## Features
+
+- feat(credentials): configurable audience for keyless AWS, Databricks, Snowflake, Microsoft, and Google credentials (#9962)
+- feat(gitlab): add permission CSV exporter (#9955)
+- feat(computer-use): enable computer use by default, governed by a permission-group restriction (#9944)
+- feat(library): How to Build a Shopify AI Agent for Orders and Inventory (#9940)
+- feat(library): AI Agent Platform Vendor Viability: Funding, Adoption, and Staying Power Compared (#9941)
+- feat(aws-marketplace): bill a listing's LLM usage to AWS through a per-period metering tally (#9921)
+- feat(credentials): saved PostgreSQL, MySQL, and SQL Server connections (#9929)
+- feat(credentials): second auth modes for ServiceNow, Snowflake, Infisical, and Google Ads (#9928)
+- feat(knowledge): let the S3 connector sync with a saved AWS credential (#9934)
+- feat(credentials): saved credentials for Amplitude, Kalshi, Splunk, CB Insights, Railway, and Qdrant; fix Kalshi Ed25519 signing (#9927)
+- feat(credentials): Microsoft app credentials for Power BI and Azure Data Explorer, with national clouds (#9931)
+- feat(credentials): keyless Google Workspace domain-wide delegation via IAM signJwt (#9933)
+- feat(credentials): record, show, and explain saved token expiry (#9930)
+- feat(bedrock): run Bedrock models with a saved AWS credential (#9932)
+- feat(credentials): regional and instance hosts for saved LaunchDarkly, LangSmith, New Relic, Square, SendGrid, Hex, and Sentry credentials (#9926)
+- feat(apollo): add optional OAuth connections (#9922)
+- feat(aws-marketplace): sell several listings from one integration through a product catalog (#9920)
+
+## Improvements
+
+- improvement(desktop-browser): click through a nested control that fills the whole target (#9956)
+- improvement(desktop-browser): stable element refs, wait observations, and fewer false refusals (#9953)
+- improvement(aws-marketplace): close billing gaps and simplify the license write paths (#9946)
+- improvement(credentials): keep valid client-credential tokens through refresh outages and pace token retries by failure kind (#9925)
+- improvement(changelog): cover meaningful product updates through v0.9.54 (#9809)
+
+## Bug Fixes
+
+- fix(credentials): point the AWS keyless hint at the policy audience, quote the docs client ID, and correct a stale comment (#9970)
+- fix(aws): round-trip typed DynamoDB cursors and allow percentile-only CloudWatch statistics (#9967)
+- fix(desktop-browser): give a wait's closing snapshot a full budget and confirm ref reuse names the same element (#9966)
+- fix(executor): resolve saved model credentials inside each fallback attempt in Router and Evaluator (#9968)
+- fix(integrations): return the Dataverse page size and correct Contacts search outputs (#9965)
+- fix(tests): close three integration-test races that flaked CI (#9964)
+- fix(integrations): final review pass for the Atlassian and AWS sweeps (#9961)
+- fix(integrations): close stale and empty value leaks from the Google and Microsoft sweeps (#9960)
+- fix(desktop-browser): refuse reissued earlier refs and recover from uncommitted ref reuse (#9959)
+- fix(gitlab): require confirmed emails in permission exports (#9958)
+- fix(aws): validate AWS integrations against SDK and API docs (#9952)
+- fix(atlassian): validate Jira, Confluence, JSM, Bitbucket, Trello against vendor docs (#9950)
+- fix(microsoft): validate Microsoft integrations, return dropped fields and expose missing params (#9949)
+- fix(google): close post-merge verification gaps from the Workspace sweep (#9954)
+- fix(google): validate Workspace integrations, return dropped fields and expose missing params (#9947)
+- fix(mothership): back off the transport poll instead of retrying every second (#9945)
+- fix(credentials): Splunk password sign-in, Snowflake key pair in the CLI, Apollo OAuth people search, and one short SailPoint throttle wait (#9943)
+- fix(api): report a finished run's real status once its pauses have settled; show the request id in the CLI (#9924)
+
+## Other Changes
+
+- chore(integrations): tidy two comments left by the Google/Microsoft sweep (#9969)
+- chore(api): describe the settled-pause rule in the run status overlay TSDoc (#9957)
+- revert(library): restore orchestration and governance posts to before #9938 and #9939 (#9951)
+- docs(library): remove duplicate questions in orchestration and governance posts (#9948)
+- docs(library): update govern-ai-agents-multiple-teams-enterprise-workspace (#9939)
+- docs(library): update ai-agent-orchestration-frameworks-explained (#9938)
+- docs(library): update enterprise-ai-agent-compliance-deployment-guide (#9937)
+
+## Contributors
+
+- @waleedlatif1
+
+[View changes on GitHub](https://github.com/simstudioai/sim/compare/v0.9.54...v0.9.55)]]></description>
+        </item>
+      
+        <item>
+          <title>helm-chart-1.11.17</title>
+          <link>https://github.com/simstudioai/sim/releases/tag/helm-chart-1.11.17</link>
+          <guid isPermaLink="true">https://github.com/simstudioai/sim/releases/tag/helm-chart-1.11.17</guid>
+          <pubDate>Fri, 13 Nov 2026 07:09:02 GMT</pubDate>
+          <description><![CDATA[A Helm chart for Sim - the open-source AI workspace where teams build, deploy, and manage AI agents]]></description>
+        </item>
+      
+        </channel>
+      </rss>

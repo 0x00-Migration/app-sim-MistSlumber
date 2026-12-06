@@ -1,0 +1,1152 @@
+{
+  "version": 3,
+  "pages404": true,
+  "caseSensitive": false,
+  "basePath": "",
+  "redirects": [
+    {
+      "source": "/:path+/",
+      "destination": "/:path+",
+      "internal": true,
+      "statusCode": 308,
+      "regex": "^(?:/((?:[^/]+?)(?:/(?:[^/]+?))*))/$"
+    },
+    {
+      "source": "/building/:path*",
+      "destination": "https://sim.ai/studio/:path*",
+      "statusCode": 308,
+      "regex": "^(?!/_next)/building(?:/((?:[^/]+?)(?:/(?:[^/]+?))*))?(?:/)?$"
+    },
+    {
+      "source": "/blog/:path*",
+      "destination": "https://sim.ai/studio/:path*",
+      "statusCode": 308,
+      "regex": "^(?!/_next)/blog(?:/((?:[^/]+?)(?:/(?:[^/]+?))*))?(?:/)?$"
+    },
+    {
+      "source": "/rss.xml",
+      "destination": "/studio/rss.xml",
+      "statusCode": 308,
+      "regex": "^(?!/_next)/rss\\.xml(?:/)?$"
+    },
+    {
+      "source": "/sitemap-images.xml",
+      "destination": "/studio/sitemap-images.xml",
+      "statusCode": 308,
+      "regex": "^(?!/_next)/sitemap-images\\.xml(?:/)?$"
+    }
+  ],
+  "headers": [
+    {
+      "source": "/api/:path*",
+      "headers": [
+        {
+          "key": "Access-Control-Allow-Credentials",
+          "value": "true"
+        },
+        {
+          "key": "Access-Control-Allow-Origin",
+          "value": "http://acde.local"
+        },
+        {
+          "key": "Access-Control-Allow-Methods",
+          "value": "GET,POST,OPTIONS,PUT,DELETE"
+        },
+        {
+          "key": "Access-Control-Allow-Headers",
+          "value": "X-CSRF-Token, X-Requested-With, Accept, Accept-Version, Content-Length, Content-MD5, Content-Type, Date, X-Api-Version, X-API-Key"
+        }
+      ],
+      "regex": "^/api(?:/((?:[^/]+?)(?:/(?:[^/]+?))*))?(?:/)?$"
+    },
+    {
+      "source": "/api/workflows/:id/execute",
+      "headers": [
+        {
+          "key": "Access-Control-Allow-Origin",
+          "value": "*"
+        },
+        {
+          "key": "Access-Control-Allow-Methods",
+          "value": "GET,POST,OPTIONS,PUT"
+        },
+        {
+          "key": "Access-Control-Allow-Headers",
+          "value": "X-CSRF-Token, X-Requested-With, Accept, Accept-Version, Content-Length, Content-MD5, Content-Type, Date, X-Api-Version, X-API-Key"
+        },
+        {
+          "key": "Cross-Origin-Embedder-Policy",
+          "value": "unsafe-none"
+        },
+        {
+          "key": "Cross-Origin-Opener-Policy",
+          "value": "unsafe-none"
+        },
+        {
+          "key": "Content-Security-Policy",
+          "value": "default-src * 'unsafe-inline' 'unsafe-eval'; connect-src *;"
+        }
+      ],
+      "regex": "^/api/workflows(?:/([^/]+?))/execute(?:/)?$"
+    },
+    {
+      "source": "/((?!_next|_vercel|api|favicon.ico|w/.*|workspace/.*|api/tools/drive).*)",
+      "headers": [
+        {
+          "key": "Cross-Origin-Embedder-Policy",
+          "value": "credentialless"
+        },
+        {
+          "key": "Cross-Origin-Opener-Policy",
+          "value": "same-origin"
+        }
+      ],
+      "regex": "^(?:/((?!_next|_vercel|api|favicon.ico|w/.*|workspace/.*|api/tools/drive).*))(?:/)?$"
+    },
+    {
+      "source": "/(w/.*|workspace/.*|api/tools/drive|_next/.*|_vercel/.*)",
+      "headers": [
+        {
+          "key": "Cross-Origin-Embedder-Policy",
+          "value": "unsafe-none"
+        },
+        {
+          "key": "Cross-Origin-Opener-Policy",
+          "value": "same-origin-allow-popups"
+        }
+      ],
+      "regex": "^(?:/(w/.*|workspace/.*|api/tools/drive|_next/.*|_vercel/.*))(?:/)?$"
+    },
+    {
+      "source": "/(.*)\\.map$",
+      "headers": [
+        {
+          "key": "x-robots-tag",
+          "value": "noindex"
+        }
+      ],
+      "regex": "^(?:/(.*))\\.map\\$(?:/)?$"
+    },
+    {
+      "source": "/((?!workspace|chat$).*)",
+      "headers": [
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "SAMEORIGIN"
+        },
+        {
+          "key": "Content-Security-Policy",
+          "value": "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://*.google.com https://apis.google.com https://assets.onedollarstats.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: blob: https://*.googleusercontent.com https://*.google.com https://*.atlassian.com https://cdn.discordapp.com https://*.githubusercontent.com https://*.s3.amazonaws.com https://s3.amazonaws.com https://github.com/* https://*.amazonaws.com https://*.blob.core.windows.net https://github.com/*; media-src 'self' blob:; font-src 'self' https://fonts.gstatic.com; connect-src 'self' http://acde.local http://localhost:11434 http://localhost:3002 ws://localhost:3002 https://api.browser-use.com https://api.exa.ai https://api.firecrawl.dev https://*.googleapis.com https://*.amazonaws.com https://*.s3.amazonaws.com https://*.blob.core.windows.net https://*.atlassian.com https://*.supabase.co https://api.github.com https://github.com/* https://collector.onedollarstats.com; frame-src https://drive.google.com https://docs.google.com https://*.google.com; frame-ancestors 'self'; form-action 'self'; base-uri 'self'; object-src 'none'"
+        }
+      ],
+      "regex": "^(?:/((?!workspace|chat$).*))(?:/)?$"
+    }
+  ],
+  "rewrites": {
+    "beforeFiles": [],
+    "afterFiles": [
+      {
+        "source": "/ingest/static/:path*",
+        "destination": "https://us-assets.i.posthog.com/static/:path*",
+        "regex": "^/ingest/static(?:/((?:[^/]+?)(?:/(?:[^/]+?))*))?(?:/)?$"
+      },
+      {
+        "source": "/ingest/:path*",
+        "destination": "https://us.i.posthog.com/:path*",
+        "regex": "^/ingest(?:/((?:[^/]+?)(?:/(?:[^/]+?))*))?(?:/)?$"
+      }
+    ],
+    "fallback": []
+  },
+  "dynamicRoutes": [
+    {
+      "page": "/api/auth/[...all]",
+      "regex": "^/api/auth/(.+?)(?:/)?$",
+      "routeKeys": {
+        "nxtPall": "nxtPall"
+      },
+      "namedRegex": "^/api/auth/(?<nxtPall>.+?)(?:/)?$"
+    },
+    {
+      "page": "/api/chat/manage/[id]",
+      "regex": "^/api/chat/manage/([^/]+?)(?:/)?$",
+      "routeKeys": {
+        "nxtPid": "nxtPid"
+      },
+      "namedRegex": "^/api/chat/manage/(?<nxtPid>[^/]+?)(?:/)?$"
+    },
+    {
+      "page": "/api/chat/[identifier]",
+      "regex": "^/api/chat/([^/]+?)(?:/)?$",
+      "routeKeys": {
+        "nxtPidentifier": "nxtPidentifier"
+      },
+      "namedRegex": "^/api/chat/(?<nxtPidentifier>[^/]+?)(?:/)?$"
+    },
+    {
+      "page": "/api/chat/[identifier]/otp",
+      "regex": "^/api/chat/([^/]+?)/otp(?:/)?$",
+      "routeKeys": {
+        "nxtPidentifier": "nxtPidentifier"
+      },
+      "namedRegex": "^/api/chat/(?<nxtPidentifier>[^/]+?)/otp(?:/)?$"
+    },
+    {
+      "page": "/api/creators/[id]",
+      "regex": "^/api/creators/([^/]+?)(?:/)?$",
+      "routeKeys": {
+        "nxtPid": "nxtPid"
+      },
+      "namedRegex": "^/api/creators/(?<nxtPid>[^/]+?)(?:/)?$"
+    },
+    {
+      "page": "/api/creators/[id]/verify",
+      "regex": "^/api/creators/([^/]+?)/verify(?:/)?$",
+      "routeKeys": {
+        "nxtPid": "nxtPid"
+      },
+      "namedRegex": "^/api/creators/(?<nxtPid>[^/]+?)/verify(?:/)?$"
+    },
+    {
+      "page": "/api/files/serve/[...path]",
+      "regex": "^/api/files/serve/(.+?)(?:/)?$",
+      "routeKeys": {
+        "nxtPpath": "nxtPpath"
+      },
+      "namedRegex": "^/api/files/serve/(?<nxtPpath>.+?)(?:/)?$"
+    },
+    {
+      "page": "/api/folders/[id]",
+      "regex": "^/api/folders/([^/]+?)(?:/)?$",
+      "routeKeys": {
+        "nxtPid": "nxtPid"
+      },
+      "namedRegex": "^/api/folders/(?<nxtPid>[^/]+?)(?:/)?$"
+    },
+    {
+      "page": "/api/folders/[id]/duplicate",
+      "regex": "^/api/folders/([^/]+?)/duplicate(?:/)?$",
+      "routeKeys": {
+        "nxtPid": "nxtPid"
+      },
+      "namedRegex": "^/api/folders/(?<nxtPid>[^/]+?)/duplicate(?:/)?$"
+    },
+    {
+      "page": "/api/jobs/[jobId]",
+      "regex": "^/api/jobs/([^/]+?)(?:/)?$",
+      "routeKeys": {
+        "nxtPjobId": "nxtPjobId"
+      },
+      "namedRegex": "^/api/jobs/(?<nxtPjobId>[^/]+?)(?:/)?$"
+    },
+    {
+      "page": "/api/knowledge/[id]",
+      "regex": "^/api/knowledge/([^/]+?)(?:/)?$",
+      "routeKeys": {
+        "nxtPid": "nxtPid"
+      },
+      "namedRegex": "^/api/knowledge/(?<nxtPid>[^/]+?)(?:/)?$"
+    },
+    {
+      "page": "/api/knowledge/[id]/documents",
+      "regex": "^/api/knowledge/([^/]+?)/documents(?:/)?$",
+      "routeKeys": {
+        "nxtPid": "nxtPid"
+      },
+      "namedRegex": "^/api/knowledge/(?<nxtPid>[^/]+?)/documents(?:/)?$"
+    },
+    {
+      "page": "/api/knowledge/[id]/documents/[documentId]",
+      "regex": "^/api/knowledge/([^/]+?)/documents/([^/]+?)(?:/)?$",
+      "routeKeys": {
+        "nxtPid": "nxtPid",
+        "nxtPdocumentId": "nxtPdocumentId"
+      },
+      "namedRegex": "^/api/knowledge/(?<nxtPid>[^/]+?)/documents/(?<nxtPdocumentId>[^/]+?)(?:/)?$"
+    },
+    {
+      "page": "/api/knowledge/[id]/documents/[documentId]/chunks",
+      "regex": "^/api/knowledge/([^/]+?)/documents/([^/]+?)/chunks(?:/)?$",
+      "routeKeys": {
+        "nxtPid": "nxtPid",
+        "nxtPdocumentId": "nxtPdocumentId"
+      },
+      "namedRegex": "^/api/knowledge/(?<nxtPid>[^/]+?)/documents/(?<nxtPdocumentId>[^/]+?)/chunks(?:/)?$"
+    },
+    {
+      "page": "/api/knowledge/[id]/documents/[documentId]/chunks/[chunkId]",
+      "regex": "^/api/knowledge/([^/]+?)/documents/([^/]+?)/chunks/([^/]+?)(?:/)?$",
+      "routeKeys": {
+        "nxtPid": "nxtPid",
+        "nxtPdocumentId": "nxtPdocumentId",
+        "nxtPchunkId": "nxtPchunkId"
+      },
+      "namedRegex": "^/api/knowledge/(?<nxtPid>[^/]+?)/documents/(?<nxtPdocumentId>[^/]+?)/chunks/(?<nxtPchunkId>[^/]+?)(?:/)?$"
+    },
+    {
+      "page": "/api/knowledge/[id]/documents/[documentId]/tag-definitions",
+      "regex": "^/api/knowledge/([^/]+?)/documents/([^/]+?)/tag\\-definitions(?:/)?$",
+      "routeKeys": {
+        "nxtPid": "nxtPid",
+        "nxtPdocumentId": "nxtPdocumentId"
+      },
+      "namedRegex": "^/api/knowledge/(?<nxtPid>[^/]+?)/documents/(?<nxtPdocumentId>[^/]+?)/tag\\-definitions(?:/)?$"
+    },
+    {
+      "page": "/api/knowledge/[id]/next-available-slot",
+      "regex": "^/api/knowledge/([^/]+?)/next\\-available\\-slot(?:/)?$",
+      "routeKeys": {
+        "nxtPid": "nxtPid"
+      },
+      "namedRegex": "^/api/knowledge/(?<nxtPid>[^/]+?)/next\\-available\\-slot(?:/)?$"
+    },
+    {
+      "page": "/api/knowledge/[id]/tag-definitions",
+      "regex": "^/api/knowledge/([^/]+?)/tag\\-definitions(?:/)?$",
+      "routeKeys": {
+        "nxtPid": "nxtPid"
+      },
+      "namedRegex": "^/api/knowledge/(?<nxtPid>[^/]+?)/tag\\-definitions(?:/)?$"
+    },
+    {
+      "page": "/api/knowledge/[id]/tag-definitions/[tagId]",
+      "regex": "^/api/knowledge/([^/]+?)/tag\\-definitions/([^/]+?)(?:/)?$",
+      "routeKeys": {
+        "nxtPid": "nxtPid",
+        "nxtPtagId": "nxtPtagId"
+      },
+      "namedRegex": "^/api/knowledge/(?<nxtPid>[^/]+?)/tag\\-definitions/(?<nxtPtagId>[^/]+?)(?:/)?$"
+    },
+    {
+      "page": "/api/knowledge/[id]/tag-usage",
+      "regex": "^/api/knowledge/([^/]+?)/tag\\-usage(?:/)?$",
+      "routeKeys": {
+        "nxtPid": "nxtPid"
+      },
+      "namedRegex": "^/api/knowledge/(?<nxtPid>[^/]+?)/tag\\-usage(?:/)?$"
+    },
+    {
+      "page": "/api/logs/execution/[executionId]",
+      "regex": "^/api/logs/execution/([^/]+?)(?:/)?$",
+      "routeKeys": {
+        "nxtPexecutionId": "nxtPexecutionId"
+      },
+      "namedRegex": "^/api/logs/execution/(?<nxtPexecutionId>[^/]+?)(?:/)?$"
+    },
+    {
+      "page": "/api/logs/[id]",
+      "regex": "^/api/logs/([^/]+?)(?:/)?$",
+      "routeKeys": {
+        "nxtPid": "nxtPid"
+      },
+      "namedRegex": "^/api/logs/(?<nxtPid>[^/]+?)(?:/)?$"
+    },
+    {
+      "page": "/api/mcp/servers/[id]",
+      "regex": "^/api/mcp/servers/([^/]+?)(?:/)?$",
+      "routeKeys": {
+        "nxtPid": "nxtPid"
+      },
+      "namedRegex": "^/api/mcp/servers/(?<nxtPid>[^/]+?)(?:/)?$"
+    },
+    {
+      "page": "/api/mcp/servers/[id]/refresh",
+      "regex": "^/api/mcp/servers/([^/]+?)/refresh(?:/)?$",
+      "routeKeys": {
+        "nxtPid": "nxtPid"
+      },
+      "namedRegex": "^/api/mcp/servers/(?<nxtPid>[^/]+?)/refresh(?:/)?$"
+    },
+    {
+      "page": "/api/memory/[id]",
+      "regex": "^/api/memory/([^/]+?)(?:/)?$",
+      "routeKeys": {
+        "nxtPid": "nxtPid"
+      },
+      "namedRegex": "^/api/memory/(?<nxtPid>[^/]+?)(?:/)?$"
+    },
+    {
+      "page": "/api/organizations/[id]",
+      "regex": "^/api/organizations/([^/]+?)(?:/)?$",
+      "routeKeys": {
+        "nxtPid": "nxtPid"
+      },
+      "namedRegex": "^/api/organizations/(?<nxtPid>[^/]+?)(?:/)?$"
+    },
+    {
+      "page": "/api/organizations/[id]/invitations",
+      "regex": "^/api/organizations/([^/]+?)/invitations(?:/)?$",
+      "routeKeys": {
+        "nxtPid": "nxtPid"
+      },
+      "namedRegex": "^/api/organizations/(?<nxtPid>[^/]+?)/invitations(?:/)?$"
+    },
+    {
+      "page": "/api/organizations/[id]/invitations/[invitationId]",
+      "regex": "^/api/organizations/([^/]+?)/invitations/([^/]+?)(?:/)?$",
+      "routeKeys": {
+        "nxtPid": "nxtPid",
+        "nxtPinvitationId": "nxtPinvitationId"
+      },
+      "namedRegex": "^/api/organizations/(?<nxtPid>[^/]+?)/invitations/(?<nxtPinvitationId>[^/]+?)(?:/)?$"
+    },
+    {
+      "page": "/api/organizations/[id]/members",
+      "regex": "^/api/organizations/([^/]+?)/members(?:/)?$",
+      "routeKeys": {
+        "nxtPid": "nxtPid"
+      },
+      "namedRegex": "^/api/organizations/(?<nxtPid>[^/]+?)/members(?:/)?$"
+    },
+    {
+      "page": "/api/organizations/[id]/members/[memberId]",
+      "regex": "^/api/organizations/([^/]+?)/members/([^/]+?)(?:/)?$",
+      "routeKeys": {
+        "nxtPid": "nxtPid",
+        "nxtPmemberId": "nxtPmemberId"
+      },
+      "namedRegex": "^/api/organizations/(?<nxtPid>[^/]+?)/members/(?<nxtPmemberId>[^/]+?)(?:/)?$"
+    },
+    {
+      "page": "/api/organizations/[id]/seats",
+      "regex": "^/api/organizations/([^/]+?)/seats(?:/)?$",
+      "routeKeys": {
+        "nxtPid": "nxtPid"
+      },
+      "namedRegex": "^/api/organizations/(?<nxtPid>[^/]+?)/seats(?:/)?$"
+    },
+    {
+      "page": "/api/organizations/[id]/workspaces",
+      "regex": "^/api/organizations/([^/]+?)/workspaces(?:/)?$",
+      "routeKeys": {
+        "nxtPid": "nxtPid"
+      },
+      "namedRegex": "^/api/organizations/(?<nxtPid>[^/]+?)/workspaces(?:/)?$"
+    },
+    {
+      "page": "/api/resume/[workflowId]/[executionId]",
+      "regex": "^/api/resume/([^/]+?)/([^/]+?)(?:/)?$",
+      "routeKeys": {
+        "nxtPworkflowId": "nxtPworkflowId",
+        "nxtPexecutionId": "nxtPexecutionId"
+      },
+      "namedRegex": "^/api/resume/(?<nxtPworkflowId>[^/]+?)/(?<nxtPexecutionId>[^/]+?)(?:/)?$"
+    },
+    {
+      "page": "/api/resume/[workflowId]/[executionId]/[contextId]",
+      "regex": "^/api/resume/([^/]+?)/([^/]+?)/([^/]+?)(?:/)?$",
+      "routeKeys": {
+        "nxtPworkflowId": "nxtPworkflowId",
+        "nxtPexecutionId": "nxtPexecutionId",
+        "nxtPcontextId": "nxtPcontextId"
+      },
+      "namedRegex": "^/api/resume/(?<nxtPworkflowId>[^/]+?)/(?<nxtPexecutionId>[^/]+?)/(?<nxtPcontextId>[^/]+?)(?:/)?$"
+    },
+    {
+      "page": "/api/schedules/[id]",
+      "regex": "^/api/schedules/([^/]+?)(?:/)?$",
+      "routeKeys": {
+        "nxtPid": "nxtPid"
+      },
+      "namedRegex": "^/api/schedules/(?<nxtPid>[^/]+?)(?:/)?$"
+    },
+    {
+      "page": "/api/schedules/[id]/status",
+      "regex": "^/api/schedules/([^/]+?)/status(?:/)?$",
+      "routeKeys": {
+        "nxtPid": "nxtPid"
+      },
+      "namedRegex": "^/api/schedules/(?<nxtPid>[^/]+?)/status(?:/)?$"
+    },
+    {
+      "page": "/api/templates/[id]",
+      "regex": "^/api/templates/([^/]+?)(?:/)?$",
+      "routeKeys": {
+        "nxtPid": "nxtPid"
+      },
+      "namedRegex": "^/api/templates/(?<nxtPid>[^/]+?)(?:/)?$"
+    },
+    {
+      "page": "/api/templates/[id]/approve",
+      "regex": "^/api/templates/([^/]+?)/approve(?:/)?$",
+      "routeKeys": {
+        "nxtPid": "nxtPid"
+      },
+      "namedRegex": "^/api/templates/(?<nxtPid>[^/]+?)/approve(?:/)?$"
+    },
+    {
+      "page": "/api/templates/[id]/reject",
+      "regex": "^/api/templates/([^/]+?)/reject(?:/)?$",
+      "routeKeys": {
+        "nxtPid": "nxtPid"
+      },
+      "namedRegex": "^/api/templates/(?<nxtPid>[^/]+?)/reject(?:/)?$"
+    },
+    {
+      "page": "/api/templates/[id]/star",
+      "regex": "^/api/templates/([^/]+?)/star(?:/)?$",
+      "routeKeys": {
+        "nxtPid": "nxtPid"
+      },
+      "namedRegex": "^/api/templates/(?<nxtPid>[^/]+?)/star(?:/)?$"
+    },
+    {
+      "page": "/api/templates/[id]/use",
+      "regex": "^/api/templates/([^/]+?)/use(?:/)?$",
+      "routeKeys": {
+        "nxtPid": "nxtPid"
+      },
+      "namedRegex": "^/api/templates/(?<nxtPid>[^/]+?)/use(?:/)?$"
+    },
+    {
+      "page": "/api/users/me/api-keys/[id]",
+      "regex": "^/api/users/me/api\\-keys/([^/]+?)(?:/)?$",
+      "routeKeys": {
+        "nxtPid": "nxtPid"
+      },
+      "namedRegex": "^/api/users/me/api\\-keys/(?<nxtPid>[^/]+?)(?:/)?$"
+    },
+    {
+      "page": "/api/users/me/subscription/[id]/transfer",
+      "regex": "^/api/users/me/subscription/([^/]+?)/transfer(?:/)?$",
+      "routeKeys": {
+        "nxtPid": "nxtPid"
+      },
+      "namedRegex": "^/api/users/me/subscription/(?<nxtPid>[^/]+?)/transfer(?:/)?$"
+    },
+    {
+      "page": "/api/v1/logs/executions/[executionId]",
+      "regex": "^/api/v1/logs/executions/([^/]+?)(?:/)?$",
+      "routeKeys": {
+        "nxtPexecutionId": "nxtPexecutionId"
+      },
+      "namedRegex": "^/api/v1/logs/executions/(?<nxtPexecutionId>[^/]+?)(?:/)?$"
+    },
+    {
+      "page": "/api/v1/logs/[id]",
+      "regex": "^/api/v1/logs/([^/]+?)(?:/)?$",
+      "routeKeys": {
+        "nxtPid": "nxtPid"
+      },
+      "namedRegex": "^/api/v1/logs/(?<nxtPid>[^/]+?)(?:/)?$"
+    },
+    {
+      "page": "/api/webhooks/test/[id]",
+      "regex": "^/api/webhooks/test/([^/]+?)(?:/)?$",
+      "routeKeys": {
+        "nxtPid": "nxtPid"
+      },
+      "namedRegex": "^/api/webhooks/test/(?<nxtPid>[^/]+?)(?:/)?$"
+    },
+    {
+      "page": "/api/webhooks/trigger/[path]",
+      "regex": "^/api/webhooks/trigger/([^/]+?)(?:/)?$",
+      "routeKeys": {
+        "nxtPpath": "nxtPpath"
+      },
+      "namedRegex": "^/api/webhooks/trigger/(?<nxtPpath>[^/]+?)(?:/)?$"
+    },
+    {
+      "page": "/api/webhooks/[id]",
+      "regex": "^/api/webhooks/([^/]+?)(?:/)?$",
+      "routeKeys": {
+        "nxtPid": "nxtPid"
+      },
+      "namedRegex": "^/api/webhooks/(?<nxtPid>[^/]+?)(?:/)?$"
+    },
+    {
+      "page": "/api/webhooks/[id]/test-url",
+      "regex": "^/api/webhooks/([^/]+?)/test\\-url(?:/)?$",
+      "routeKeys": {
+        "nxtPid": "nxtPid"
+      },
+      "namedRegex": "^/api/webhooks/(?<nxtPid>[^/]+?)/test\\-url(?:/)?$"
+    },
+    {
+      "page": "/api/workflows/public/[id]",
+      "regex": "^/api/workflows/public/([^/]+?)(?:/)?$",
+      "routeKeys": {
+        "nxtPid": "nxtPid"
+      },
+      "namedRegex": "^/api/workflows/public/(?<nxtPid>[^/]+?)(?:/)?$"
+    },
+    {
+      "page": "/api/workflows/[id]",
+      "regex": "^/api/workflows/([^/]+?)(?:/)?$",
+      "routeKeys": {
+        "nxtPid": "nxtPid"
+      },
+      "namedRegex": "^/api/workflows/(?<nxtPid>[^/]+?)(?:/)?$"
+    },
+    {
+      "page": "/api/workflows/[id]/autolayout",
+      "regex": "^/api/workflows/([^/]+?)/autolayout(?:/)?$",
+      "routeKeys": {
+        "nxtPid": "nxtPid"
+      },
+      "namedRegex": "^/api/workflows/(?<nxtPid>[^/]+?)/autolayout(?:/)?$"
+    },
+    {
+      "page": "/api/workflows/[id]/chat/status",
+      "regex": "^/api/workflows/([^/]+?)/chat/status(?:/)?$",
+      "routeKeys": {
+        "nxtPid": "nxtPid"
+      },
+      "namedRegex": "^/api/workflows/(?<nxtPid>[^/]+?)/chat/status(?:/)?$"
+    },
+    {
+      "page": "/api/workflows/[id]/deploy",
+      "regex": "^/api/workflows/([^/]+?)/deploy(?:/)?$",
+      "routeKeys": {
+        "nxtPid": "nxtPid"
+      },
+      "namedRegex": "^/api/workflows/(?<nxtPid>[^/]+?)/deploy(?:/)?$"
+    },
+    {
+      "page": "/api/workflows/[id]/deployed",
+      "regex": "^/api/workflows/([^/]+?)/deployed(?:/)?$",
+      "routeKeys": {
+        "nxtPid": "nxtPid"
+      },
+      "namedRegex": "^/api/workflows/(?<nxtPid>[^/]+?)/deployed(?:/)?$"
+    },
+    {
+      "page": "/api/workflows/[id]/deployments",
+      "regex": "^/api/workflows/([^/]+?)/deployments(?:/)?$",
+      "routeKeys": {
+        "nxtPid": "nxtPid"
+      },
+      "namedRegex": "^/api/workflows/(?<nxtPid>[^/]+?)/deployments(?:/)?$"
+    },
+    {
+      "page": "/api/workflows/[id]/deployments/[version]",
+      "regex": "^/api/workflows/([^/]+?)/deployments/([^/]+?)(?:/)?$",
+      "routeKeys": {
+        "nxtPid": "nxtPid",
+        "nxtPversion": "nxtPversion"
+      },
+      "namedRegex": "^/api/workflows/(?<nxtPid>[^/]+?)/deployments/(?<nxtPversion>[^/]+?)(?:/)?$"
+    },
+    {
+      "page": "/api/workflows/[id]/deployments/[version]/activate",
+      "regex": "^/api/workflows/([^/]+?)/deployments/([^/]+?)/activate(?:/)?$",
+      "routeKeys": {
+        "nxtPid": "nxtPid",
+        "nxtPversion": "nxtPversion"
+      },
+      "namedRegex": "^/api/workflows/(?<nxtPid>[^/]+?)/deployments/(?<nxtPversion>[^/]+?)/activate(?:/)?$"
+    },
+    {
+      "page": "/api/workflows/[id]/deployments/[version]/revert",
+      "regex": "^/api/workflows/([^/]+?)/deployments/([^/]+?)/revert(?:/)?$",
+      "routeKeys": {
+        "nxtPid": "nxtPid",
+        "nxtPversion": "nxtPversion"
+      },
+      "namedRegex": "^/api/workflows/(?<nxtPid>[^/]+?)/deployments/(?<nxtPversion>[^/]+?)/revert(?:/)?$"
+    },
+    {
+      "page": "/api/workflows/[id]/duplicate",
+      "regex": "^/api/workflows/([^/]+?)/duplicate(?:/)?$",
+      "routeKeys": {
+        "nxtPid": "nxtPid"
+      },
+      "namedRegex": "^/api/workflows/(?<nxtPid>[^/]+?)/duplicate(?:/)?$"
+    },
+    {
+      "page": "/api/workflows/[id]/execute",
+      "regex": "^/api/workflows/([^/]+?)/execute(?:/)?$",
+      "routeKeys": {
+        "nxtPid": "nxtPid"
+      },
+      "namedRegex": "^/api/workflows/(?<nxtPid>[^/]+?)/execute(?:/)?$"
+    },
+    {
+      "page": "/api/workflows/[id]/log",
+      "regex": "^/api/workflows/([^/]+?)/log(?:/)?$",
+      "routeKeys": {
+        "nxtPid": "nxtPid"
+      },
+      "namedRegex": "^/api/workflows/(?<nxtPid>[^/]+?)/log(?:/)?$"
+    },
+    {
+      "page": "/api/workflows/[id]/log-webhook",
+      "regex": "^/api/workflows/([^/]+?)/log\\-webhook(?:/)?$",
+      "routeKeys": {
+        "nxtPid": "nxtPid"
+      },
+      "namedRegex": "^/api/workflows/(?<nxtPid>[^/]+?)/log\\-webhook(?:/)?$"
+    },
+    {
+      "page": "/api/workflows/[id]/log-webhook/test",
+      "regex": "^/api/workflows/([^/]+?)/log\\-webhook/test(?:/)?$",
+      "routeKeys": {
+        "nxtPid": "nxtPid"
+      },
+      "namedRegex": "^/api/workflows/(?<nxtPid>[^/]+?)/log\\-webhook/test(?:/)?$"
+    },
+    {
+      "page": "/api/workflows/[id]/log-webhook/[webhookId]",
+      "regex": "^/api/workflows/([^/]+?)/log\\-webhook/([^/]+?)(?:/)?$",
+      "routeKeys": {
+        "nxtPid": "nxtPid",
+        "nxtPwebhookId": "nxtPwebhookId"
+      },
+      "namedRegex": "^/api/workflows/(?<nxtPid>[^/]+?)/log\\-webhook/(?<nxtPwebhookId>[^/]+?)(?:/)?$"
+    },
+    {
+      "page": "/api/workflows/[id]/paused",
+      "regex": "^/api/workflows/([^/]+?)/paused(?:/)?$",
+      "routeKeys": {
+        "nxtPid": "nxtPid"
+      },
+      "namedRegex": "^/api/workflows/(?<nxtPid>[^/]+?)/paused(?:/)?$"
+    },
+    {
+      "page": "/api/workflows/[id]/paused/[executionId]",
+      "regex": "^/api/workflows/([^/]+?)/paused/([^/]+?)(?:/)?$",
+      "routeKeys": {
+        "nxtPid": "nxtPid",
+        "nxtPexecutionId": "nxtPexecutionId"
+      },
+      "namedRegex": "^/api/workflows/(?<nxtPid>[^/]+?)/paused/(?<nxtPexecutionId>[^/]+?)(?:/)?$"
+    },
+    {
+      "page": "/api/workflows/[id]/state",
+      "regex": "^/api/workflows/([^/]+?)/state(?:/)?$",
+      "routeKeys": {
+        "nxtPid": "nxtPid"
+      },
+      "namedRegex": "^/api/workflows/(?<nxtPid>[^/]+?)/state(?:/)?$"
+    },
+    {
+      "page": "/api/workflows/[id]/stats",
+      "regex": "^/api/workflows/([^/]+?)/stats(?:/)?$",
+      "routeKeys": {
+        "nxtPid": "nxtPid"
+      },
+      "namedRegex": "^/api/workflows/(?<nxtPid>[^/]+?)/stats(?:/)?$"
+    },
+    {
+      "page": "/api/workflows/[id]/status",
+      "regex": "^/api/workflows/([^/]+?)/status(?:/)?$",
+      "routeKeys": {
+        "nxtPid": "nxtPid"
+      },
+      "namedRegex": "^/api/workflows/(?<nxtPid>[^/]+?)/status(?:/)?$"
+    },
+    {
+      "page": "/api/workflows/[id]/variables",
+      "regex": "^/api/workflows/([^/]+?)/variables(?:/)?$",
+      "routeKeys": {
+        "nxtPid": "nxtPid"
+      },
+      "namedRegex": "^/api/workflows/(?<nxtPid>[^/]+?)/variables(?:/)?$"
+    },
+    {
+      "page": "/api/workspaces/invitations/[invitationId]",
+      "regex": "^/api/workspaces/invitations/([^/]+?)(?:/)?$",
+      "routeKeys": {
+        "nxtPinvitationId": "nxtPinvitationId"
+      },
+      "namedRegex": "^/api/workspaces/invitations/(?<nxtPinvitationId>[^/]+?)(?:/)?$"
+    },
+    {
+      "page": "/api/workspaces/members/[id]",
+      "regex": "^/api/workspaces/members/([^/]+?)(?:/)?$",
+      "routeKeys": {
+        "nxtPid": "nxtPid"
+      },
+      "namedRegex": "^/api/workspaces/members/(?<nxtPid>[^/]+?)(?:/)?$"
+    },
+    {
+      "page": "/api/workspaces/[id]",
+      "regex": "^/api/workspaces/([^/]+?)(?:/)?$",
+      "routeKeys": {
+        "nxtPid": "nxtPid"
+      },
+      "namedRegex": "^/api/workspaces/(?<nxtPid>[^/]+?)(?:/)?$"
+    },
+    {
+      "page": "/api/workspaces/[id]/api-keys",
+      "regex": "^/api/workspaces/([^/]+?)/api\\-keys(?:/)?$",
+      "routeKeys": {
+        "nxtPid": "nxtPid"
+      },
+      "namedRegex": "^/api/workspaces/(?<nxtPid>[^/]+?)/api\\-keys(?:/)?$"
+    },
+    {
+      "page": "/api/workspaces/[id]/api-keys/[keyId]",
+      "regex": "^/api/workspaces/([^/]+?)/api\\-keys/([^/]+?)(?:/)?$",
+      "routeKeys": {
+        "nxtPid": "nxtPid",
+        "nxtPkeyId": "nxtPkeyId"
+      },
+      "namedRegex": "^/api/workspaces/(?<nxtPid>[^/]+?)/api\\-keys/(?<nxtPkeyId>[^/]+?)(?:/)?$"
+    },
+    {
+      "page": "/api/workspaces/[id]/duplicate",
+      "regex": "^/api/workspaces/([^/]+?)/duplicate(?:/)?$",
+      "routeKeys": {
+        "nxtPid": "nxtPid"
+      },
+      "namedRegex": "^/api/workspaces/(?<nxtPid>[^/]+?)/duplicate(?:/)?$"
+    },
+    {
+      "page": "/api/workspaces/[id]/environment",
+      "regex": "^/api/workspaces/([^/]+?)/environment(?:/)?$",
+      "routeKeys": {
+        "nxtPid": "nxtPid"
+      },
+      "namedRegex": "^/api/workspaces/(?<nxtPid>[^/]+?)/environment(?:/)?$"
+    },
+    {
+      "page": "/api/workspaces/[id]/files",
+      "regex": "^/api/workspaces/([^/]+?)/files(?:/)?$",
+      "routeKeys": {
+        "nxtPid": "nxtPid"
+      },
+      "namedRegex": "^/api/workspaces/(?<nxtPid>[^/]+?)/files(?:/)?$"
+    },
+    {
+      "page": "/api/workspaces/[id]/files/[fileId]",
+      "regex": "^/api/workspaces/([^/]+?)/files/([^/]+?)(?:/)?$",
+      "routeKeys": {
+        "nxtPid": "nxtPid",
+        "nxtPfileId": "nxtPfileId"
+      },
+      "namedRegex": "^/api/workspaces/(?<nxtPid>[^/]+?)/files/(?<nxtPfileId>[^/]+?)(?:/)?$"
+    },
+    {
+      "page": "/api/workspaces/[id]/files/[fileId]/download",
+      "regex": "^/api/workspaces/([^/]+?)/files/([^/]+?)/download(?:/)?$",
+      "routeKeys": {
+        "nxtPid": "nxtPid",
+        "nxtPfileId": "nxtPfileId"
+      },
+      "namedRegex": "^/api/workspaces/(?<nxtPid>[^/]+?)/files/(?<nxtPfileId>[^/]+?)/download(?:/)?$"
+    },
+    {
+      "page": "/api/workspaces/[id]/metrics/executions",
+      "regex": "^/api/workspaces/([^/]+?)/metrics/executions(?:/)?$",
+      "routeKeys": {
+        "nxtPid": "nxtPid"
+      },
+      "namedRegex": "^/api/workspaces/(?<nxtPid>[^/]+?)/metrics/executions(?:/)?$"
+    },
+    {
+      "page": "/api/workspaces/[id]/permissions",
+      "regex": "^/api/workspaces/([^/]+?)/permissions(?:/)?$",
+      "routeKeys": {
+        "nxtPid": "nxtPid"
+      },
+      "namedRegex": "^/api/workspaces/(?<nxtPid>[^/]+?)/permissions(?:/)?$"
+    },
+    {
+      "page": "/chat/[identifier]",
+      "regex": "^/chat/([^/]+?)(?:/)?$",
+      "routeKeys": {
+        "nxtPidentifier": "nxtPidentifier"
+      },
+      "namedRegex": "^/chat/(?<nxtPidentifier>[^/]+?)(?:/)?$"
+    },
+    {
+      "page": "/invite/[id]",
+      "regex": "^/invite/([^/]+?)(?:/)?$",
+      "routeKeys": {
+        "nxtPid": "nxtPid"
+      },
+      "namedRegex": "^/invite/(?<nxtPid>[^/]+?)(?:/)?$"
+    },
+    {
+      "page": "/resume/[workflowId]/[executionId]",
+      "regex": "^/resume/([^/]+?)/([^/]+?)(?:/)?$",
+      "routeKeys": {
+        "nxtPworkflowId": "nxtPworkflowId",
+        "nxtPexecutionId": "nxtPexecutionId"
+      },
+      "namedRegex": "^/resume/(?<nxtPworkflowId>[^/]+?)/(?<nxtPexecutionId>[^/]+?)(?:/)?$"
+    },
+    {
+      "page": "/resume/[workflowId]/[executionId]/[contextId]",
+      "regex": "^/resume/([^/]+?)/([^/]+?)/([^/]+?)(?:/)?$",
+      "routeKeys": {
+        "nxtPworkflowId": "nxtPworkflowId",
+        "nxtPexecutionId": "nxtPexecutionId",
+        "nxtPcontextId": "nxtPcontextId"
+      },
+      "namedRegex": "^/resume/(?<nxtPworkflowId>[^/]+?)/(?<nxtPexecutionId>[^/]+?)/(?<nxtPcontextId>[^/]+?)(?:/)?$"
+    },
+    {
+      "page": "/studio/authors/[id]",
+      "regex": "^/studio/authors/([^/]+?)(?:/)?$",
+      "routeKeys": {
+        "nxtPid": "nxtPid"
+      },
+      "namedRegex": "^/studio/authors/(?<nxtPid>[^/]+?)(?:/)?$"
+    },
+    {
+      "page": "/studio/[slug]",
+      "regex": "^/studio/([^/]+?)(?:/)?$",
+      "routeKeys": {
+        "nxtPslug": "nxtPslug"
+      },
+      "namedRegex": "^/studio/(?<nxtPslug>[^/]+?)(?:/)?$"
+    },
+    {
+      "page": "/templates/[id]",
+      "regex": "^/templates/([^/]+?)(?:/)?$",
+      "routeKeys": {
+        "nxtPid": "nxtPid"
+      },
+      "namedRegex": "^/templates/(?<nxtPid>[^/]+?)(?:/)?$"
+    },
+    {
+      "page": "/workspace/[workspaceId]",
+      "regex": "^/workspace/([^/]+?)(?:/)?$",
+      "routeKeys": {
+        "nxtPworkspaceId": "nxtPworkspaceId"
+      },
+      "namedRegex": "^/workspace/(?<nxtPworkspaceId>[^/]+?)(?:/)?$"
+    },
+    {
+      "page": "/workspace/[workspaceId]/files/[fileId]/view",
+      "regex": "^/workspace/([^/]+?)/files/([^/]+?)/view(?:/)?$",
+      "routeKeys": {
+        "nxtPworkspaceId": "nxtPworkspaceId",
+        "nxtPfileId": "nxtPfileId"
+      },
+      "namedRegex": "^/workspace/(?<nxtPworkspaceId>[^/]+?)/files/(?<nxtPfileId>[^/]+?)/view(?:/)?$"
+    },
+    {
+      "page": "/workspace/[workspaceId]/knowledge",
+      "regex": "^/workspace/([^/]+?)/knowledge(?:/)?$",
+      "routeKeys": {
+        "nxtPworkspaceId": "nxtPworkspaceId"
+      },
+      "namedRegex": "^/workspace/(?<nxtPworkspaceId>[^/]+?)/knowledge(?:/)?$"
+    },
+    {
+      "page": "/workspace/[workspaceId]/knowledge/[id]",
+      "regex": "^/workspace/([^/]+?)/knowledge/([^/]+?)(?:/)?$",
+      "routeKeys": {
+        "nxtPworkspaceId": "nxtPworkspaceId",
+        "nxtPid": "nxtPid"
+      },
+      "namedRegex": "^/workspace/(?<nxtPworkspaceId>[^/]+?)/knowledge/(?<nxtPid>[^/]+?)(?:/)?$"
+    },
+    {
+      "page": "/workspace/[workspaceId]/knowledge/[id]/[documentId]",
+      "regex": "^/workspace/([^/]+?)/knowledge/([^/]+?)/([^/]+?)(?:/)?$",
+      "routeKeys": {
+        "nxtPworkspaceId": "nxtPworkspaceId",
+        "nxtPid": "nxtPid",
+        "nxtPdocumentId": "nxtPdocumentId"
+      },
+      "namedRegex": "^/workspace/(?<nxtPworkspaceId>[^/]+?)/knowledge/(?<nxtPid>[^/]+?)/(?<nxtPdocumentId>[^/]+?)(?:/)?$"
+    },
+    {
+      "page": "/workspace/[workspaceId]/logs",
+      "regex": "^/workspace/([^/]+?)/logs(?:/)?$",
+      "routeKeys": {
+        "nxtPworkspaceId": "nxtPworkspaceId"
+      },
+      "namedRegex": "^/workspace/(?<nxtPworkspaceId>[^/]+?)/logs(?:/)?$"
+    },
+    {
+      "page": "/workspace/[workspaceId]/templates",
+      "regex": "^/workspace/([^/]+?)/templates(?:/)?$",
+      "routeKeys": {
+        "nxtPworkspaceId": "nxtPworkspaceId"
+      },
+      "namedRegex": "^/workspace/(?<nxtPworkspaceId>[^/]+?)/templates(?:/)?$"
+    },
+    {
+      "page": "/workspace/[workspaceId]/templates/[id]",
+      "regex": "^/workspace/([^/]+?)/templates/([^/]+?)(?:/)?$",
+      "routeKeys": {
+        "nxtPworkspaceId": "nxtPworkspaceId",
+        "nxtPid": "nxtPid"
+      },
+      "namedRegex": "^/workspace/(?<nxtPworkspaceId>[^/]+?)/templates/(?<nxtPid>[^/]+?)(?:/)?$"
+    },
+    {
+      "page": "/workspace/[workspaceId]/w",
+      "regex": "^/workspace/([^/]+?)/w(?:/)?$",
+      "routeKeys": {
+        "nxtPworkspaceId": "nxtPworkspaceId"
+      },
+      "namedRegex": "^/workspace/(?<nxtPworkspaceId>[^/]+?)/w(?:/)?$"
+    },
+    {
+      "page": "/workspace/[workspaceId]/w/[workflowId]",
+      "regex": "^/workspace/([^/]+?)/w/([^/]+?)(?:/)?$",
+      "routeKeys": {
+        "nxtPworkspaceId": "nxtPworkspaceId",
+        "nxtPworkflowId": "nxtPworkflowId"
+      },
+      "namedRegex": "^/workspace/(?<nxtPworkspaceId>[^/]+?)/w/(?<nxtPworkflowId>[^/]+?)(?:/)?$"
+    }
+  ],
+  "staticRoutes": [
+    {
+      "page": "/",
+      "regex": "^/(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/(?:/)?$"
+    },
+    {
+      "page": "/_not-found",
+      "regex": "^/_not\\-found(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/_not\\-found(?:/)?$"
+    },
+    {
+      "page": "/careers",
+      "regex": "^/careers(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/careers(?:/)?$"
+    },
+    {
+      "page": "/changelog",
+      "regex": "^/changelog(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/changelog(?:/)?$"
+    },
+    {
+      "page": "/changelog.xml",
+      "regex": "^/changelog\\.xml(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/changelog\\.xml(?:/)?$"
+    },
+    {
+      "page": "/favicon.ico",
+      "regex": "^/favicon\\.ico(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/favicon\\.ico(?:/)?$"
+    },
+    {
+      "page": "/llms.txt",
+      "regex": "^/llms\\.txt(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/llms\\.txt(?:/)?$"
+    },
+    {
+      "page": "/login",
+      "regex": "^/login(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/login(?:/)?$"
+    },
+    {
+      "page": "/manifest.webmanifest",
+      "regex": "^/manifest\\.webmanifest(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/manifest\\.webmanifest(?:/)?$"
+    },
+    {
+      "page": "/privacy",
+      "regex": "^/privacy(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/privacy(?:/)?$"
+    },
+    {
+      "page": "/reset-password",
+      "regex": "^/reset\\-password(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/reset\\-password(?:/)?$"
+    },
+    {
+      "page": "/signup",
+      "regex": "^/signup(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/signup(?:/)?$"
+    },
+    {
+      "page": "/sitemap.xml",
+      "regex": "^/sitemap\\.xml(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/sitemap\\.xml(?:/)?$"
+    },
+    {
+      "page": "/sso",
+      "regex": "^/sso(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/sso(?:/)?$"
+    },
+    {
+      "page": "/studio",
+      "regex": "^/studio(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/studio(?:/)?$"
+    },
+    {
+      "page": "/studio/rss.xml",
+      "regex": "^/studio/rss\\.xml(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/studio/rss\\.xml(?:/)?$"
+    },
+    {
+      "page": "/studio/sitemap-images.xml",
+      "regex": "^/studio/sitemap\\-images\\.xml(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/studio/sitemap\\-images\\.xml(?:/)?$"
+    },
+    {
+      "page": "/studio/tags",
+      "regex": "^/studio/tags(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/studio/tags(?:/)?$"
+    },
+    {
+      "page": "/templates",
+      "regex": "^/templates(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/templates(?:/)?$"
+    },
+    {
+      "page": "/terms",
+      "regex": "^/terms(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/terms(?:/)?$"
+    },
+    {
+      "page": "/unsubscribe",
+      "regex": "^/unsubscribe(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/unsubscribe(?:/)?$"
+    },
+    {
+      "page": "/verify",
+      "regex": "^/verify(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/verify(?:/)?$"
+    },
+    {
+      "page": "/workspace",
+      "regex": "^/workspace(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/workspace(?:/)?$"
+    }
+  ],
+  "dataRoutes": [],
+  "rsc": {
+    "header": "RSC",
+    "varyHeader": "RSC, Next-Router-State-Tree, Next-Router-Prefetch, Next-Router-Segment-Prefetch",
+    "prefetchHeader": "Next-Router-Prefetch",
+    "didPostponeHeader": "x-nextjs-postponed",
+    "contentTypeHeader": "text/x-component",
+    "suffix": ".rsc",
+    "prefetchSuffix": ".prefetch.rsc",
+    "prefetchSegmentHeader": "Next-Router-Segment-Prefetch",
+    "prefetchSegmentSuffix": ".segment.rsc",
+    "prefetchSegmentDirSuffix": ".segments"
+  },
+  "rewriteHeaders": {
+    "pathHeader": "x-nextjs-rewritten-path",
+    "queryHeader": "x-nextjs-rewritten-query"
+  }
+}
