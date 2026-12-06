@@ -7,10 +7,12 @@
 前置只有一条：机器上已有 dopame 运行时（`acdev` 1.2.x）。不需要预装 PostgreSQL、Redis、Python 或任何模型服务。
 
 ```bash
-git clone https://github.com/MistSlumber/app-sim-MistSlumber.git
+git clone https://github.com/0x00-Migration/app-sim-MistSlumber.git
 cd app-sim-MistSlumber
 acdev install          # 打包并安装到本机，约 1–2 分钟
 ```
+
+（作品提交仓库是 `0x00-Migration/app-sim-MistSlumber`，验收按这里 `main` 上的版本重新打包；`MistSlumber/app-sim-MistSlumber` 是同一份代码的个人镜像。）
 
 装完后在 Dopame OS 的应用列表里打开 **Sim**。首次启动要执行 116 个迁移、拉起 4 个随包服务（约 1–2 分钟），期间页面显示「正在启动」，就绪后自动进入登录页。
 
@@ -74,7 +76,7 @@ acdev install          # 打包并安装到本机，约 1–2 分钟
 
 数据落点：全部在 dopame 分配给本应用的运行目录（`ACDE_APP_DATA/sim`）下——`app/`（前端产物副本）、`pg/`（数据库）、`secrets.json`（首次启动生成的会话密钥、加密密钥、内部接口密钥）。
 
-Redis：上游仅在配置了 `REDIS_URL` 时做缓存，未配置时自动回退到进程内存。协同服务本身不读 Redis。本项目不打包 Redis，走内存回退。
+Redis：项目卡片「要一起打包」列了 PostgreSQL（带 pgvector）和 Redis 两个。PostgreSQL 由上面那个 PGlite 服务原样提供（真 PG 线协议 + pgvector）；**Redis 换成进程内实现**——上游只在配置了 `REDIS_URL` 时把它当缓存用，未配置时自动回退到进程内存，协同服务本身不读 Redis，所以随包不带 Redis、直接走内存实现，行为一致且不引入额外进程。
 
 模型：默认指向随包的本地服务（模型 id `vllm/sim-mock`）。如果本机有真正的 vLLM 服务，把 `VLLM_BASE_URL` 指过去即可，其余不用改。
 
@@ -134,13 +136,33 @@ acdev action sim create_workflow '{"name":"演示","withStarterBlocks":true}'
 acdev action sim run_workflow   '{"workflowId":"<id>"}'
 ```
 
-## 五、用了哪些 AI 工具
+## 五、新功能（加分项，逐条可核对）
+
+下面是迁移之外**我们自己加的功能**，上游 v0.5.15 没有，每项都给出一条能照着走完的验证路径。评审可以按顺序逐条核对。
+
+### 新功能 1：桌面多窗口（File → New Window）
+
+- **是什么**：应用内自带窗口管理菜单——`File` 里有两个菜单项 `New Window`（⌘/Ctrl+N）与 `Close Window`，用 Dopame 的多窗口能力开出第二个应用窗口。上游是纯网页应用，一个标签页就是一个窗口，做不到这件事。
+- **怎么实现**：`components/dopame/bridge.tsx` 动态 `import('acde:open')` 调 `apps.open({ app: 'sim', multiple: true })`；清单 `acde.config.jsonc` 里声明 `multiple: true` 与 `capabilities.open: ["sim"]`，这是运行时允许开第二窗口的前提。
+- **怎么验**：打开任一工作流 → 菜单 `File → New Window` → 出现第二个窗口，停在同一个工作流上；两个窗口同时编辑时走核心功能 ④ 的协同链路。
+
+### 新功能 2：一键生成可运行的起始画布
+
+- **是什么**：上游新建工作流得到一张空画布，用户要自己拖三个块、连两条线才能跑。我们加了一个建流接口：一次调用直接产出 **Start（触发器）→ Agent（智能体，模型 `vllm/sim-mock`）→ Function（函数）** 三个块与两条连线，建完就能点 Run 出结果。
+- **怎么实现**：`app/api/dopame/workflows/route.ts`，鉴权后写 `workflow` 行，再按 `withStarterBlocks` 造块与边（块坐标、边、Agent 的模型 id 都预置好）。
+- **怎么验**：
+  ```
+  acdev action sim create_workflow '{"name":"三块演示","withStarterBlocks":true}'
+  ```
+  返回里带 `workflowId`；打开该工作流，画布上就是三块两连线；点 Run，日志面板三行依次出 Start / Agent / Function，Agent 那行能展开看到模型输出。
+
+## 六、用了哪些 AI 工具
 
 - **WorkBuddy（Claude）**：需求梳理、上游代码阅读、`server.ts` 与 `runtime/*` 的编写、PGlite 协议问题的定位与前端重写、README 撰写。
 - **WorkBuddy 内置的 dopame 运行时工具链**（`acdev dev / eval / network / console / shot / action / build`）：全部验证步骤都是在这个工具链里跑出来的，没有靠肉眼估计。
 - 未使用代码补全类插件；上游源码的修改全部是手写并逐条验证的。
 
-## 六、已知问题
+## 七、已知问题
 
 1. **PGlite 是单会话，并发下会串话。** PGlite 内部只有一个 PostgreSQL 会话，而 postgres.js 在建连与查询时用匿名预编译语句（`Parse` → `Describe` → 再 `Bind/Execute`，两条消息之间依赖同一条语句）。多个连接交错执行时，A 的语句会被 B 覆盖，报 `bind message supplies N parameters, but prepared statement "" requires 0`（`08P01`）。随包的 `runtime/pglite/socket.mjs` 因此做了两件事：以 `Sync` 为界把一批消息作为原子单元执行；事务开始后独占引擎直到事务结束，其它连接排队。代价是**同一时刻只有一个事务在跑**（单用户桌面场景可接受）。
 2. **首次启动慢。** 要执行 116 个迁移再拉起 Next，约 1–2 分钟。这段时间页面是「正在启动」提示页，就绪后自动进入；请不要在这期间反复刷新（刷新会让页面请求重新排队）。
@@ -150,7 +172,7 @@ acdev action sim run_workflow   '{"workflowId":"<id>"}'
 6. **代码块只跑 JavaScript。** 上游的 Python 执行走独立沙箱，本项目没有随包该沙箱，Python 语言选项会报错。
 7. 打包体积约 280 MB（Next standalone 的 `node_modules` 占大头），启动时会把前端产物硬链接/复制到运行目录，因此首次启动还会多花几秒。
 
-## 七、目录结构
+## 八、目录结构
 
 ```
 acde.config.jsonc          应用清单（id/label/entry/size/multiple/capabilities/backend/actions）
