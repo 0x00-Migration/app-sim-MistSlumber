@@ -1,0 +1,20 @@
+--- /tmp/orig/apps/sim/app/_styles/fonts/inter/inter.ts	2026-12-06 17:04:32.550037400 +0800
++++ apps/sim/app/_styles/fonts/inter/inter.ts	2026-12-06 16:39:53.670594000 +0800
+@@ -1,10 +1,12 @@
+-import { Inter } from 'next/font/google'
++import localFont from 'next/font/local'
+ 
+-export const inter = Inter({
+-  subsets: ['latin'],
++// 随包字体：上游用 next/font/google 在构建时下载 Inter，构建机必须能访问
++// fonts.googleapis.com；桌面应用交付后也不该再去外部域名取字体。这里改成
++// 打包自带的 latin 变量字形（同样 100–900 字重），构建与运行都不再联网。
++export const inter = localFont({
++  src: './inter-latin.woff2',
+   display: 'swap',
+   variable: '--font-inter',
+-  // Variable font supports weights from 100-900
+-  weight: 'variable',
++  weight: '100 900',
+   fallback: ['system-ui', 'Segoe UI', 'Roboto', 'Helvetica Neue', 'Arial', 'Noto Sans'],
+ })

@@ -1,0 +1,71 @@
+--- /tmp/orig/apps/sim/app/workspace/page.tsx	2026-12-06 17:04:32.502850800 +0800
++++ apps/sim/app/workspace/page.tsx	2026-12-06 16:56:20.589269800 +0800
+@@ -43,7 +43,7 @@
+                 logger.info(
+                   `Redirecting workflow ${redirectWorkflowId} to workspace ${workspaceId}`
+                 )
+-                router.replace(`/workspace/${workspaceId}/w/${redirectWorkflowId}`)
++                window.location.replace(`/workspace/${workspaceId}/w/${redirectWorkflowId}`)
+                 return
+               }
+             }
+@@ -80,7 +80,7 @@
+ 
+               if (newWorkspace?.id) {
+                 logger.info(`Created default workspace: ${newWorkspace.id}`)
+-                router.replace(`/workspace/${newWorkspace.id}/w`)
++                window.location.replace(`/workspace/${newWorkspace.id}/w`)
+                 return
+               }
+             }
+@@ -100,35 +100,30 @@
+         logger.info(`Redirecting to first workspace: ${firstWorkspace.id}`)
+ 
+         // Redirect to the first workspace
+-        router.replace(`/workspace/${firstWorkspace.id}/w`)
++        window.location.replace(`/workspace/${firstWorkspace.id}/w`)
+       } catch (error) {
+         logger.error('Error fetching workspaces for redirect:', error)
+         // Don't redirect if there's an error - let the user stay on the page
+       }
+     }
+ 
+-    // Only run this logic when we're at the root /workspace path
+-    // If we're already in a specific workspace, the children components will handle it
+-    if (typeof window !== 'undefined' && window.location.pathname === '/workspace') {
++    // 这个组件只在 /workspace 出现；桌面运行时里 `/` 也可能被中间件改写到它，
++    // 此时 window.location.pathname 仍是 `/`，所以不能拿路径做开关，否则页面会
++    // 停在载入动画上。
++    if (typeof window !== 'undefined') {
+       redirectToFirstWorkspace()
+     }
+   }, [session, isPending, router])
+ 
+-  // Show loading state while we determine where to redirect
+-  if (isPending) {
+-    return (
+-      <div className='flex h-screen w-full items-center justify-center'>
+-        <div className='flex flex-col items-center justify-center text-center align-middle'>
+-          <Loader2 className='h-8 w-8 animate-spin text-muted-foreground' />
+-        </div>
++  // 始终渲染等待态，而不是 `return null`：返回 null 会让这条路由的服务端产物是
++  // 一段空子树，客户端 hydrate 后不再接管，页面就停在白屏上（上游用
++  // `acdev dev` 之外的浏览器时不容易复现）。渲染出一个可见节点后，上面的
++  // effect 照常在拿到会话后把用户送到第一个工作区。
++  return (
++    <div className='flex h-screen w-full items-center justify-center'>
++      <div className='flex flex-col items-center justify-center text-center align-middle'>
++        <Loader2 className='h-8 w-8 animate-spin text-muted-foreground' />
+       </div>
+-    )
+-  }
+-
+-  // If user is not authenticated, show nothing (redirect will happen)
+-  if (!session?.user) {
+-    return null
+-  }
+-
+-  return null
++    </div>
++  )
+ }

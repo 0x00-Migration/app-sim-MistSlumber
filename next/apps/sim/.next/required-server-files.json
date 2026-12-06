@@ -394,11 +394,11 @@
     ".next\\required-server-files.json",
     ".next\\server\\instrumentation.js",
     ".next\\static\\css\\018a6ab5cb71de1e.css",
-    ".next\\static\\css\\103b7dbea90e4fa5.css",
     ".next\\static\\css\\4192c40a34fc167f.css",
     ".next\\static\\css\\61bfc80d0f960af0.css",
     ".next\\static\\css\\886f7af331f6427c.css",
-    ".next\\static\\css\\8fe3cfd9c98764ec.css"
+    ".next\\static\\css\\8fe3cfd9c98764ec.css",
+    ".next\\static\\css\\e7a6ff34d741af46.css"
   ],
   "ignore": [
     "..\\..\\node_modules\\next\\dist\\compiled\\@ampproject\\toolbox-optimizer\\**\\*"

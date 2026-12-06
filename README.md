@@ -62,6 +62,9 @@ acdev install          # 打包并安装到本机，约 1–2 分钟
 | `apps/sim/lib/urls/utils.ts` | 新增 `getInternalBaseUrl()`：服务器调自己时用 `http://127.0.0.1:${PORT}` | 桌面的公开地址是 `http://acde.local`，那是网关；服务器调用自己不该绕网关 |
 | `apps/sim/tools/index.ts` | 内部路由（`/api/...`）的基址改用 `getInternalBaseUrl()` | 函数块执行、代理类工具都要回调自己的 `/api/*`。走公开地址会穿出应用边界、再绕回网关，请求被卡住并返回 502 |
 | `apps/sim/lib/workflows/utils.ts` | 运行结束后的次数统计改用 `getInternalBaseUrl()` | 同一个原因：网关回了一段非 JSON 文本，`JSON.parse` 抛错，整次运行被记成失败 |
+| `apps/sim/app/layout.tsx` | 去掉 `<head>` 里指向 `https://assets.onedollarstats.com/stonks.js` 的脚本，以及 `<OneDollarStats />` 埋点组件 | 桌面应用不该每次打开都往外部埋点域名发请求；该请求失败时页面会白屏（离线环境里必现） |
+| `apps/sim/app/_styles/fonts/inter/inter.ts` | `next/font/google` 的 Inter 改成 `next/font/local`，字体文件随包（`inter-latin.woff2`） | 上游在构建时下载 Google 字体，构建机必须联网；交付后的应用也不该去外部域名取字体 |
+| `apps/sim/app/workspace/page.tsx` | 裸 `/workspace` 的跳转改成渲染等待态 + 整页跳转，并去掉 `location.pathname === '/workspace'` 这个开关 | 上游在这里 `return null`，在桌面运行时里服务端产物是一段空子树，hydrate 后页面停在白屏；`/` 被中间件改写到这个组件时路径仍是 `/`，开关会让它一直转圈 |
 
 ## 三、随包带的服务 / 现场安装的服务，以及它们怎么通信
 
@@ -104,6 +107,10 @@ Redis：项目卡片「要一起打包」列了 PostgreSQL（带 pgvector）和 
 1. 在画布页点右上 **Run**。
 2. 验证：画布下方日志面板按块逐行出现 Start / Agent / Function，每行有状态、耗时与输出；Agent 块展开能看到模型返回的文本（来自随包的本地模型服务），Function 块展开能看到 `{ ok: true, message: ... }`。
 3. 命令行等价验证：`acdev action sim run_workflow '{"workflowId":"<id>"}'`，返回的 `steps[]` 里每个块都有 `blockName`、`success`、`output`、`durationMs`。
+
+![画布与运行日志](docs/canvas-run.png)
+
+上图是本次验收时截的：Start → Agent（Model 显示 `vllm/sim-mock`）→ Function 三块两连线，下方三行日志分别是 Function / Agent / Start，Function 的输出展开就是 `{ "result": { "ok": true, "message": "function block ran" } }`。
 
 ### ④ 两个窗口协同编辑同一画布
 
@@ -166,11 +173,10 @@ acdev action sim run_workflow   '{"workflowId":"<id>"}'
 
 1. **PGlite 是单会话，并发下会串话。** PGlite 内部只有一个 PostgreSQL 会话，而 postgres.js 在建连与查询时用匿名预编译语句（`Parse` → `Describe` → 再 `Bind/Execute`，两条消息之间依赖同一条语句）。多个连接交错执行时，A 的语句会被 B 覆盖，报 `bind message supplies N parameters, but prepared statement "" requires 0`（`08P01`）。随包的 `runtime/pglite/socket.mjs` 因此做了两件事：以 `Sync` 为界把一批消息作为原子单元执行；事务开始后独占引擎直到事务结束，其它连接排队。代价是**同一时刻只有一个事务在跑**（单用户桌面场景可接受）。
 2. **首次启动慢。** 要执行 116 个迁移再拉起 Next，约 1–2 分钟。这段时间页面是「正在启动」提示页，就绪后自动进入；请不要在这期间反复刷新（刷新会让页面请求重新排队）。
-3. **`/workspace` 首跳可能停在 Loading。** 直接访问 `/workspace/<workspaceId>` 或具体工作流地址一定正常；不带 id 的 `/workspace` 在冷启动后第一跳偶发停在加载态，刷新或改从侧栏进入即可。
-4. **只带本地模型服务。** 离线环境没有真实大模型，智能体块的输出由随包的模拟服务生成（固定风格的短回复）。需要真实能力时把 `VLLM_BASE_URL` 指向本机 vLLM。
-5. **协同的第二个窗口必须由应用自己开。** 桌面运行时不允许页面 `window.open`，所以 `bridge.tsx` 走 `acde:open` 并依赖清单里的 `multiple: true` 与 `capabilities.open`。
-6. **代码块只跑 JavaScript。** 上游的 Python 执行走独立沙箱，本项目没有随包该沙箱，Python 语言选项会报错。
-7. 打包体积约 280 MB（Next standalone 的 `node_modules` 占大头），启动时会把前端产物硬链接/复制到运行目录，因此首次启动还会多花几秒。
+3. **只带本地模型服务。** 离线环境没有真实大模型，智能体块的输出由随包的模拟服务生成（固定风格的短回复）。需要真实能力时把 `VLLM_BASE_URL` 指向本机 vLLM。
+4. **协同的第二个窗口必须由应用自己开。** 桌面运行时不允许页面 `window.open`，所以 `bridge.tsx` 走 `acde:open` 并依赖清单里的 `multiple: true` 与 `capabilities.open`。
+5. **代码块只跑 JavaScript。** 上游的 Python 执行走独立沙箱，本项目没有随包该沙箱，Python 语言选项会报错。
+6. 打包体积约 230 MB（Next standalone 的 `node_modules` 占大头），启动时会把前端产物硬链接/复制到运行目录，因此首次启动还会多花几秒。
 
 ## 八、目录结构
 

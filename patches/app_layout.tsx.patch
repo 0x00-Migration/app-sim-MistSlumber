@@ -1,18 +1,29 @@
---- /tmp/orig/apps/sim/app/layout.tsx	2025-12-02 05:52:12.000000000 +0800
-+++ /d/sim0515/apps/sim/app/layout.tsx	2026-12-06 11:41:12.360965500 +0800
-@@ -8,6 +8,7 @@
+--- /tmp/orig/apps/sim/app/layout.tsx	2026-12-06 17:04:32.449850100 +0800
++++ apps/sim/app/layout.tsx	2026-12-06 16:28:16.764356000 +0800
+@@ -6,8 +6,8 @@
+ import { PostHogProvider } from '@/app/_shell/providers/posthog-provider'
+ import '@/app/_styles/globals.css'
  
- import { OneDollarStats } from '@/components/analytics/onedollarstats'
+-import { OneDollarStats } from '@/components/analytics/onedollarstats'
  import { HydrationErrorHandler } from '@/app/_shell/hydration-error-handler'
 +import { DopameBridge } from '@/components/dopame/bridge'
  import { QueryProvider } from '@/app/_shell/providers/query-provider'
  import { SessionProvider } from '@/app/_shell/providers/session-provider'
  import { ThemeProvider } from '@/app/_shell/providers/theme-provider'
-@@ -185,6 +186,7 @@
+@@ -178,14 +178,13 @@
+         <meta name='format-detection' content='telephone=no' />
+         <meta httpEquiv='x-ua-compatible' content='ie=edge' />
+ 
+-        {/* OneDollarStats Analytics */}
+-        <script defer src='https://assets.onedollarstats.com/stonks.js' />
++        {/* OneDollarStats Analytics 已移除：桌面应用不往外部埋点域名发请求 */}
+ 
+         <PublicEnvScript />
        </head>
        <body className={`${season.variable} font-season`} suppressHydrationWarning>
          <HydrationErrorHandler />
+-        <OneDollarStats />
 +        <DopameBridge />
-         <OneDollarStats />
          <PostHogProvider>
            <ThemeProvider>
+             <QueryProvider>

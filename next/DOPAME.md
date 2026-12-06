@@ -1,27 +1,32 @@
 # Sim standalone server
 
-Entry: `apps/sim/server.js`
+Entry: apps/sim/server.js
 
-Built with `next build` (Docker-style standalone output) from upstream **v0.5.15**,
-then copied here by `bun run package:next` (`scripts/package-next.mjs`).
+Built with `next build` (Docker-style standalone output) from the upstream
+source, then copied here by `bun run package:next`.
 
-## 构建来源
+## 怎么重新构建这个目录
 
-1. 取上游 `sim-0.5.15` 源码，应用 `patches/` 里的改动（见该目录 README）。
-2. `bun install && bun run build`（Next standalone 输出到 `.next/standalone`）。
-3. `SIM_UPSTREAM=<上游源码目录> bun run package:next` 把 `.next/standalone` +
-   `.next/static` + `public` 整理到本目录。
+上游源码 = `simstudioai/sim` v0.5.15 叠加 `patches/` 里的改动。构建必须在
+`apps/sim` 下用 webpack（不要加 `--turbopack`，`next.config.ts` 里已经去掉了
+turbopack 的 monorepo 路径设置）：
 
-## 交付产物里额外打过的两处补丁
+```bash
+cd <upstream>/apps/sim
+DOCKER_BUILD=1 \
+DATABASE_URL="postgresql://user:pass@localhost:5432/dummy" \
+NEXT_PUBLIC_APP_URL="http://acde.local" \
+BETTER_AUTH_SECRET="build-placeholder-secret-0000000000" \
+NEXT_TELEMETRY_DISABLED=1 bunx next build
 
-`apps/sim/.next/server/chunks/98064.js`（以及 `47307.js`）与上游源码里
-`providers/utils.ts`、`tools/index.ts` 的改动一一对应：
+cd <this repo>
+SIM_UPSTREAM=<upstream> bun run package:next
+```
 
-- 本地模型（`vllm`）免密钥：`getApiKey()` 对 `vllm` 返回占位键 `empty`。
-- 内部 `/api/*` 路由直连本地监听：`new URL(..., base)` 的 base 改为
-  `http://127.0.0.1:${process.env.PORT}`，不再走 `NEXT_PUBLIC_APP_URL`
-  （否则请求会穿出应用边界、绕回桌面网关，卡住后返回 502）。
-
-这两处补丁是在 `next build` 之后直接打在编译产物上的，目的是避免为了一行改动
-重跑整个 Next 构建。**重新构建时**：源码里已经包含同样的改动（见 `patches/`），
-只要按上面三步用打过补丁的源码构建，产物自带这两处行为，不需要再手工改 chunk。
+- `DOCKER_BUILD=1` 才会打开 `output: "standalone"`；`DATABASE_URL` 等三个变量
+  是构建期给 `@sim/db` 与 Better Auth 求值用的假值，运行期由 `server.ts` 覆盖。
+- 字体已经改成随包的 `next/font/local`（`app/_styles/fonts/inter/inter-latin.woff2`），
+  所以构建不再需要访问 fonts.googleapis.com。
+- 产物里不需要再手工改 chunk：`getApiKey()` 豁免 `vllm`、内部 `/api/*` 走
+  `http://127.0.0.1:${PORT}` 这两处改动都在源码里（见 `patches/`），重新构建
+  会自动带上。
