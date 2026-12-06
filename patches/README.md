@@ -11,7 +11,9 @@
 | `lib_uploads_core_setup.server.ts.patch` | `apps/sim/lib/uploads/core/setup.server.ts` | 上传根目录改为 `SIM_DATA_DIR` |
 | `app_layout.tsx.patch` | `apps/sim/app/layout.tsx` | 挂载 `<DopameBridge />` |
 | `providers_utils.ts.patch` | `apps/sim/providers/utils.ts` | `getApiKey()` 把 `vllm` 与 `ollama` 一样豁免（返回占位键 `empty`） |
-| `tools_index.ts.patch` | `apps/sim/tools/index.ts` | 内部 `/api/…` 路由的基址改用 `http://127.0.0.1:${PORT}`，不再走 `NEXT_PUBLIC_APP_URL` |
+| `tools_index.ts.patch` | `apps/sim/tools/index.ts` | 内部 `/api/…` 路由的基址改用 `getInternalBaseUrl()`（本地监听），不再走 `NEXT_PUBLIC_APP_URL` |
+| `lib_urls_utils.ts.patch` | `apps/sim/lib/urls/utils.ts` | 新增 `getInternalBaseUrl()`：服务器调自己时用 `http://127.0.0.1:${PORT}` |
+| `lib_workflows_utils.ts.patch` | `apps/sim/lib/workflows/utils.ts` | 运行结束后的运行次数上报（`/api/workflows/<id>/stats`）改走 `getInternalBaseUrl()` |
 
 ## 新增的文件
 
@@ -27,4 +29,4 @@
 3. **只读代码目录**：dopame 的应用代码目录不保证可写，上传必须落到 `ACDE_APP_DATA` 下。
 4. **桌面能力**：多窗口与总管调用都要通过 `acde:*` 模块，这些模块只在 dopame 的页面运行时里存在，因此用动态 `import()` 并 try/catch，保证普通浏览器打开时不崩。
 5. **离线模型**：随包的本地模型服务不需要密钥；上游只豁免了 Ollama，vLLM 会被判成「缺少 API Key」而让智能体块直接失败。
-6. **内部自调用**：函数块、代理类工具都要回调自己的 `/api/*`。走 `NEXT_PUBLIC_APP_URL`（桌面里是 `http://acde.local`）会穿出应用边界、再绕回桌面网关，请求被卡住并返回 502。直接打本地监听则不会。
+6. **内部自调用**：函数块、代理类工具、运行结束后的次数统计都要回调自己的 `/api/*`。走 `NEXT_PUBLIC_APP_URL`（桌面里是 `http://acde.local`）会穿出应用边界、再绕回桌面网关，请求被卡住并返回 502 或一段非 JSON 的纯文本，随后 `JSON.parse` 抛错，整次运行被记成失败。为此加了 `getInternalBaseUrl()`，内部调用直连 `http://127.0.0.1:${PORT}`。

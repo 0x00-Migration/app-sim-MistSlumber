@@ -1,0 +1,20 @@
+--- /tmp/orig/apps/sim/lib/workflows/utils.ts	2025-12-02 05:52:12.000000000 +0800
++++ /d/sim0515/apps/sim/lib/workflows/utils.ts	2026-12-06 15:11:56.984218100 +0800
+@@ -6,7 +6,7 @@
+ import { getSession } from '@/lib/auth'
+ import { createLogger } from '@/lib/logs/console/logger'
+ import type { PermissionType } from '@/lib/permissions/utils'
+-import { getBaseUrl } from '@/lib/urls/utils'
++import { getInternalBaseUrl } from '@/lib/urls/utils'
+ import type { ExecutionResult } from '@/executor/types'
+ import type { WorkflowState } from '@/stores/workflows/workflow/types'
+ 
+@@ -94,7 +94,7 @@
+     }
+ 
+     // Use the API to update stats
+-    const response = await fetch(`${getBaseUrl()}/api/workflows/${workflowId}/stats?runs=${runs}`, {
++    const response = await fetch(`${getInternalBaseUrl()}/api/workflows/${workflowId}/stats?runs=${runs}`, {
+       method: 'POST',
+     })
+ 

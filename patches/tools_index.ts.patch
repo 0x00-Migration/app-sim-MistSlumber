@@ -1,6 +1,15 @@
 --- /tmp/orig/apps/sim/tools/index.ts	2025-12-02 05:52:12.000000000 +0800
-+++ /d/sim0515/apps/sim/tools/index.ts	2026-12-06 14:29:24.197466000 +0800
-@@ -456,12 +456,17 @@
++++ /d/sim0515/apps/sim/tools/index.ts	2026-12-06 15:13:17.552443200 +0800
+@@ -1,7 +1,7 @@
+ import { generateInternalToken } from '@/lib/auth/internal'
+ import { createLogger } from '@/lib/logs/console/logger'
+ import { parseMcpToolId } from '@/lib/mcp/utils'
+-import { getBaseUrl } from '@/lib/urls/utils'
++import { getBaseUrl, getInternalBaseUrl } from '@/lib/urls/utils'
+ import { generateRequestId } from '@/lib/utils'
+ import type { ExecutionContext } from '@/executor/types'
+ import type { ErrorInfo } from '@/tools/error-extractors'
+@@ -456,12 +456,16 @@
    const requestParams = formatRequestParams(tool, params)
  
    try {
@@ -11,9 +20,8 @@
 +
 +    // Internal tool routes (code execution, proxy helpers, ...) live in this same Next server.
 +    // Reaching them through the public URL would leave the packaged app's boundary and come
-+    // straight back in through the desktop app gateway, which stalls the request. Talk to the
-+    // local listener directly instead.
-+    const baseUrl = isInternalRoute ? `http://127.0.0.1:${process.env.PORT || 3000}` : getBaseUrl()
++    // straight back in through the desktop app gateway, which stalls the request.
++    const baseUrl = isInternalRoute ? getInternalBaseUrl() : getBaseUrl()
  
      const fullUrlObj = new URL(endpointUrl, baseUrl)
 -    const isInternalRoute = endpointUrl.startsWith('/api/')

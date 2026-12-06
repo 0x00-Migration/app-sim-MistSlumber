@@ -43,7 +43,9 @@
 | `apps/sim/app/layout.tsx` | 挂载 `<DopameBridge />` | 同上 |
 | `apps/sim/app/api/dopame/workflows/route.ts`（新增） | 供总管使用的建流接口：鉴权 → 建 workflow 行 → 可选地放好「触发器 / 智能体 / 函数」三个块与两条连线 | 让总管一句话就能得到一张可运行的起始画布 |
 | `apps/sim/providers/utils.ts` | `getApiKey()` 把 `vllm` 与 `ollama` 同等看待，返回占位键 `empty` | 随包的本地模型服务不需要密钥；上游只豁免了 Ollama，vLLM 会被判成「缺少 API Key」 |
-| `apps/sim/tools/index.ts` | 内部路由（`/api/...`）的基址改为 `http://127.0.0.1:${PORT}`，不再走 `NEXT_PUBLIC_APP_URL` | 函数块执行、代理类工具都要回调自己的 `/api/*`。走公网域名会穿出应用边界、再绕回桌面网关，请求被卡住并返回 502 |
+| `apps/sim/lib/urls/utils.ts` | 新增 `getInternalBaseUrl()`：服务器调自己时用 `http://127.0.0.1:${PORT}` | 桌面的公开地址是 `http://acde.local`，那是网关；服务器调用自己不该绕网关 |
+| `apps/sim/tools/index.ts` | 内部路由（`/api/...`）的基址改用 `getInternalBaseUrl()` | 函数块执行、代理类工具都要回调自己的 `/api/*`。走公开地址会穿出应用边界、再绕回网关，请求被卡住并返回 502 |
+| `apps/sim/lib/workflows/utils.ts` | 运行结束后的次数统计改用 `getInternalBaseUrl()` | 同一个原因：网关回了一段非 JSON 文本，`JSON.parse` 抛错，整次运行被记成失败 |
 
 ## 三、随包带的服务 / 现场安装的服务，以及它们怎么通信
 
@@ -89,10 +91,18 @@ Redis：上游仅在配置了 `REDIS_URL` 时做缓存，未配置时自动回�
 
 ### ④ 两个窗口协同编辑同一画布
 
-1. 在画布页打开 **File → New Window**（或 ⌘/Ctrl+N），得到第二个窗口。
+1. 在画布页打开 **File → New Window**（或 ⌘/Ctrl+N），得到第二个窗口（清单里 `multiple: true` + `capabilities.open`，桥接走 `acde:open`）。
 2. 两个窗口都打开同一个工作流 `/workspace/<workspace>/w/<workflowId>`。
-3. 在窗口 A 里拖动一个块，窗口 B 里同一块跟着移动；在 A 里改块名，B 里同步变化。
+3. 在窗口 A 里拖动一个块，窗口 B 里同一块跟着移动；在 A 里改块名，B 里同步变化；右上角能看到对方的在线头像。
 4. 验证：B 窗口的改动同样回写数据库，刷新任一窗口后位置与内容保持一致。
+
+**本次验收环境里的验证情况（如实记录）**：`acdev dev --headless` 是单页会话，`acde:open` 在这个会话里返回 `apps.open is not supported`，因此**两个真实窗口没法在命令行验收里开出来**。改为在同一页面里用第二个 Socket.IO 客户端模拟「另一个协作者」，走的是和第二个窗口完全相同的链路：
+
+- 页面自己连上了协同服务：`POST /api/auth/socket-token` → 200，`ws://localhost:3002/socket.io/?EIO=4&transport=websocket` → **101**。
+- 第二个客户端用令牌握手、`join-workflow` 加入同一工作流房间，收到 `workflow-state`（画布现状）与 `presence-update`（在线用户）。
+- 它发出 `workflow-operation`（`update-position`，块坐标 x:777 y:333）后，同房间的另一个客户端**收到了同一条广播**（`42["workflow-operation",{...payload:{id,position:{x:777,y:333}}...}]`）。
+
+也就是说：房间、鉴权、状态下发、操作广播这条协同链路是通的；剩下未在命令行里跑过的只有「两个窗口的界面同时渲染」这一步，需要在桌面运行时里点一次 File → New Window 复核。
 
 ### 附加：总管（Agent）能操作
 

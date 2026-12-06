@@ -1,0 +1,25 @@
+--- /tmp/orig/apps/sim/lib/urls/utils.ts	2025-12-02 05:52:12.000000000 +0800
++++ /d/sim0515/apps/sim/lib/urls/utils.ts	2026-12-06 15:11:42.269230600 +0800
+@@ -7,6 +7,22 @@
+  * @returns The base URL string (e.g., 'http://localhost:3000' or 'https://example.com')
+  * @throws Error if NEXT_PUBLIC_APP_URL is not configured
+  */
++/**
++ * Returns the address the server should use when it calls its own routes.
++ *
++ * `getBaseUrl()` is the *public* address (the desktop app's page origin). Leaving
++ * the machine and coming back in through that origin costs a round trip through
++ * the desktop gateway, which cannot serve a request that the same process is
++ * already handling — it answers 502 with a non-JSON body. Internal calls therefore
++ * go straight to the local listener.
++ */
++export function getInternalBaseUrl(): string {
++  const port = process.env.PORT
++  if (port) return `http://127.0.0.1:${port}`
++
++  return getBaseUrl()
++}
++
+ export function getBaseUrl(): string {
+   const baseUrl = getEnv('NEXT_PUBLIC_APP_URL')
+ 

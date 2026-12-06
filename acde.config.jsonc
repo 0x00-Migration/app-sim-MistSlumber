@@ -45,7 +45,7 @@
           }
         }
       },
-      "annotations": { "destructive": false, "toolRisk": "readOnly" }
+      "annotations": { "destructive": false }
     },
     {
       "name": "run_workflow",
