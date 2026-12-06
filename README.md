@@ -2,6 +2,20 @@
 
 把千星开源项目 **Sim**（智能体工作流画布）完整打包成 Dopame OS 应用：画布、执行引擎、数据库、协同服务、模型服务全部随包带上，在一台干净的 Dopame OS 上装好即可离线使用。
 
+## 快速开始（在一台干净的 Dopame OS 上安装）
+
+前置只有一条：机器上已有 dopame 运行时（`acdev` 1.2.x）。不需要预装 PostgreSQL、Redis、Python 或任何模型服务。
+
+```bash
+git clone https://github.com/MistSlumber/app-sim-MistSlumber.git
+cd app-sim-MistSlumber
+acdev install          # 打包并安装到本机，约 1–2 分钟
+```
+
+装完后在 Dopame OS 的应用列表里打开 **Sim**。首次启动要执行 116 个迁移、拉起 4 个随包服务（约 1–2 分钟），期间页面显示「正在启动」，就绪后自动进入登录页。
+
+`next/` 里放的是已经 `next build` 好的 standalone 产物，因此克隆下来**不需要重新构建前端**，也不需要联网安装依赖；`acdev install` 只负责把 `server.ts` 与 `runtime/` 打进包并登记清单。
+
 ---
 
 ## 一、原项目版本与许可证
