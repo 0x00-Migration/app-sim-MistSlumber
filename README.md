@@ -119,13 +119,29 @@ Redis：项目卡片「要一起打包」列了 PostgreSQL（带 pgvector）和 
 3. 在窗口 A 里拖动一个块，窗口 B 里同一块跟着移动；在 A 里改块名，B 里同步变化；右上角能看到对方的在线头像。
 4. 验证：B 窗口的改动同样回写数据库，刷新任一窗口后位置与内容保持一致。
 
-**本次验收环境里的验证情况（如实记录）**：`acdev dev --headless` 是单页会话，`acde:open` 在这个会话里返回 `apps.open is not supported`，因此**两个真实窗口没法在命令行验收里开出来**。改为在同一页面里用第二个 Socket.IO 客户端模拟「另一个协作者」，走的是和第二个窗口完全相同的链路：
+**不用开两个窗口也能复现这条链路**：`scripts/verify-collab.inpage.js` 就是第二个窗口做的事，一共六步，跑在应用自己的页面里（不用装任何依赖）：
 
-- 页面自己连上了协同服务：`POST /api/auth/socket-token` → 200，`ws://localhost:3002/socket.io/?EIO=4&transport=websocket` → **101**。
-- 第二个客户端用令牌握手、`join-workflow` 加入同一工作流房间，收到 `workflow-state`（画布现状）与 `presence-update`（在线用户）。
-- 它发出 `workflow-operation`（`update-position`，块坐标 x:777 y:333）后，同房间的另一个客户端**收到了同一条广播**（`42["workflow-operation",{...payload:{id,position:{x:777,y:333}}...}]`）。
+```bash
+# 先把工作流 id 填进脚本
+sed -i "s/__WORKFLOW__/<workflowId>/" scripts/verify-collab.inpage.js
+acdev eval sim "$(cat scripts/verify-collab.inpage.js)"
+```
 
-也就是说：房间、鉴权、状态下发、操作广播这条协同链路是通的；剩下未在命令行里跑过的只有「两个窗口的界面同时渲染」这一步，需要在桌面运行时里点一次 File → New Window 复核。
+本次实测返回（`ok: true`，可直接对着这条链路核对）：
+
+```
+join-workflow: both clients received workflow-state with 3 blocks and 2 edges
+presence-update: room reports 3 connected socket(s) from 1 distinct name(s): Mist Slumber
+workflow-operation: client B received client A move of block "Start" to (777, 333)
+operation-confirmed: client A committed the move and the server persisted it (operationId verify-1796549050510)
+restore: block "Start" put back to (120, 140), persisted
+```
+
+脚本做的事，和第二个窗口完全同一路径：`POST /api/auth/socket-token` 各取一个一次性令牌 → 两条 WebSocket 完成 Socket.IO 握手 → 各自 `join-workflow` 进同一房间 → 收到 `workflow-state`（画布）与 `presence-update`（在线席位）→ A 发 `update-position`（拖动中，只广播）B 收到 → A 发 `commit: true`（松手，落库）服务端回 `operation-confirmed` → 最后把块摆回原位，跑两遍也不会打乱画布。
+
+**为什么必须在页面里跑**：在这个运行时里 3002 不是真实 TCP 端口，日志原话是 `acdev: port 3002 is served through acde, not over TCP`，所以 `ws://localhost:3002` 只有应用自己的页面能连上；从终端连会失败，这不是应用的问题。
+
+**仍未覆盖的一步（如实记录）**：`acdev dev --headless` 是单页会话，`acde:open` 在这个会话里返回 `apps.open is not supported`，所以「两个窗口的界面同时渲染」没法在命令行里开出来。它依赖的是上面这条已验证的链路 + 清单里的 `multiple: true` / `capabilities.open`，需要在桌面运行时里点一次 File → New Window 复核。
 
 ### 附加：总管（Agent）能操作
 
@@ -189,6 +205,7 @@ runtime/pglite/            PGlite 服务 + 自写 PG 协议前端 + 116 个迁�
 runtime/mock-llm/          OpenAI 兼容的本地模型服务
 runtime/realtime/          Socket.IO 协同服务
 scripts/package-next.mjs   把上游构建产物整理到 next/
+scripts/verify-collab.inpage.js  两个协作者同画布的验证脚本（核心功能 ④ 可复现证据）
 patches/                   对上游源码的改动说明
 LICENSE / NOTICE           上游许可证与声明（原样保留）
 ```
