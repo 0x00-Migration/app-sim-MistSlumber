@@ -4,9 +4,10 @@
   "type": "module",
   "scripts": {
     "dev": "acdev dev",
-    "build": "acdev build",
+    "build": "bun run prepare:next && acdev build",
     "check": "acdev check",
-    "package:next": "bun scripts/package-next.mjs"
+    "package:next": "bun scripts/package-next.mjs",
+    "prepare:next": "cd next && bun install --production --ignore-scripts"
   },
   "devDependencies": {
     "@acde/api": "file:./.acde-sdk"

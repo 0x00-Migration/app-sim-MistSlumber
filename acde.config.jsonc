@@ -2,6 +2,7 @@
   "$schema": "./acde.config.schema.json",
   "type": "app",
   "id": "sim",
+  "heapMb": 512,
   "label": "Sim",
   "description": "智能体工作流画布：连起触发器、智能体、函数，运行并看到每一步的输出。",
   "icon": "icon.svg",
